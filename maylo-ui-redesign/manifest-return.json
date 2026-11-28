@@ -1,0 +1,7506 @@
+{
+ "format_version": 1,
+ "product": "Maylo Watch",
+ "kit": "Maylo-UI-Redesign-Kit-2026-11-28",
+ "scope": "Yalnız menü, araç ve ayar arayüzleri. Robot yüzleri ve yüz/avatar animasyonları tasarlanmadı ve değiştirilmedi.",
+ "counts": {
+  "watch_screens": 47,
+  "phone_web_screens": 15,
+  "existing_actions_preserved": 443,
+  "new_actions": 22,
+  "animations": 38
+ },
+ "i18n": {
+  "default": "tr",
+  "attribute": "data-i18n (metin), data-i18n-aria (aria-label), data-i18n-ph (placeholder)",
+  "dictionaries": {
+   "tr": "shared/i18n.tr.json (HTML içindeki varsayılanla aynı)",
+   "en": "shared/i18n.en.js (isteğe bağlı)"
+  }
+ },
+ "prototype_event": {
+  "name": "maylo:action",
+  "target": "window",
+  "detail": [
+   "screenId",
+   "actionId",
+   "value"
+  ],
+  "note": "Parola alanlarında value her zaman null’dur. Gerçek API, OAuth, Bluetooth veya ev cihazı çağrısı yoktur; başarı mesajı üretilmez, yalnız \"örnek durum\" seçicisi ile durumlar gösterilir."
+ },
+ "hardware_simulation": {
+  "event": "maylo:hardware",
+  "detail": [
+   "screenId",
+   "button",
+   "gesture"
+  ],
+  "mapping": {
+   "presentation": {
+    "yellow click": "watch.03.presentation.previous-slide",
+    "blue click": "watch.03.presentation.next-slide",
+    "blue hold": "sunumdan çık"
+   },
+   "other_screens": {
+    "blue hold": "bas-konuş (başlat/bitir)",
+    "yellow double-click": "Araçlar"
+   }
+  },
+  "note": "Yalnız prototip kabuğundaki fiziksel tuş benzetimi; ekrana yeni kontrol eklenmedi, tuş anlamları değişmedi."
+ },
+ "design_tokens": {
+  "bg": {
+   "hex": "#0b0a12",
+   "rgb565": "0x0842"
+  },
+  "surface": {
+   "hex": "#1b1926",
+   "rgb565": "0x18C4"
+  },
+  "surface-2": {
+   "hex": "#282537",
+   "rgb565": "0x2926"
+  },
+  "surface-3": {
+   "hex": "#353149",
+   "rgb565": "0x3189"
+  },
+  "line": {
+   "hex": "#3d3954",
+   "rgb565": "0x39CA"
+  },
+  "text": {
+   "hex": "#f6f3fc",
+   "rgb565": "0xF79F"
+  },
+  "muted": {
+   "hex": "#aca7c2",
+   "rgb565": "0xAD38"
+  },
+  "sun": {
+   "hex": "#ffc24d",
+   "rgb565": "0xFE09"
+  },
+  "sun-ink": {
+   "hex": "#2b1c00",
+   "rgb565": "0x28E0"
+  },
+  "sky": {
+   "hex": "#4f8dff",
+   "rgb565": "0x4C7F"
+  },
+  "plum": {
+   "hex": "#9a6bff",
+   "rgb565": "0x9B5F"
+  },
+  "mint": {
+   "hex": "#35d39a",
+   "rgb565": "0x3693"
+  },
+  "coral": {
+   "hex": "#ff6b6b",
+   "rgb565": "0xFB4D"
+  },
+  "yes-bg": {
+   "hex": "#0c6b4b",
+   "rgb565": "0x0B49"
+  },
+  "no-bg": {
+   "hex": "#8f1f2c",
+   "rgb565": "0x88E5"
+  },
+  "wheel-yes": {
+   "hex": "#30a46c",
+   "rgb565": "0x352D"
+  },
+  "wheel-no": {
+   "hex": "#e5484d",
+   "rgb565": "0xE249"
+  }
+ },
+ "layout_rules": {
+  "watch": {
+   "title_center_y": "56–74",
+   "content_band_y": "100–380",
+   "bottom_cap": {
+    "y": 388,
+    "height": 80,
+    "use": "Geri / Kapat / Tamam"
+   },
+   "top_cap": {
+    "y": 0,
+    "height": 70,
+    "use": "Vazgeç (klavye)"
+   },
+   "min_touch_target": "56×56 (çoğu 60–100)",
+   "exception": "Klavye harf tuşları 34.6–41×40 px: tam düzen 468 px daireye 56 px hedefle sığmaz; 60 px büyüteç balonu ile telafi edildi.",
+   "value_ring": {
+    "radius": 203,
+    "stroke": 10,
+    "start_deg": 139,
+    "sweep_deg": 262
+   }
+  },
+  "phone": {
+   "min_touch_target": "48 px",
+   "breakpoint": "900 px: altında çekmece + alt gezinme, üstünde kalıcı kenar çubuğu"
+  }
+ },
+ "screens": [
+  {
+   "screen_id": "watch.00.control",
+   "title": "Maylo Kontrol",
+   "surface": "watch",
+   "html": "watch/screens/watch.00.control.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/00-control.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.00.control.araclar.0",
+     "label": "Araçlar",
+     "origin": "existing",
+     "bounds": {
+      "x": 74,
+      "y": 108,
+      "width": 320,
+      "height": 80
+     }
+    },
+    {
+     "action_id": "watch.00.control.ayarlar.1",
+     "label": "Ayarlar",
+     "origin": "existing",
+     "bounds": {
+      "x": 74,
+      "y": 200,
+      "width": 320,
+      "height": 80
+     }
+    },
+    {
+     "action_id": "watch.00.control.kapat.2",
+     "label": "Kapat",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "nav.vertical",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "İki büyük hedef + alt yay \"Kapat\". Fiziksel tuş ipuçları gerçek metin. Genel hareketler korunur: yatay kaydırma araç karuseli, yukarı hızlı ayarlar, aşağı yüz.",
+   "back_destination": "face",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.01.tools-list",
+   "title": "Araçlar – liste",
+   "surface": "watch",
+   "html": "watch/screens/watch.01.tools-list.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/01-tools-list.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.01.tools-list.sunum-kumandasi.0",
+     "label": "Sunum Kumandası",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 104,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.01.tools-list.toplanti-kaydi.1",
+     "label": "Toplantı kaydı",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 186,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.01.tools-list.night-club.2",
+     "label": "Night Club",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 268,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.01.tools-list.geri.3",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Üç satır 72 px; her satırda ikon rozet. Geri: araç karuseli.",
+   "back_destination": "watch.16.tool-settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.02.settings",
+   "title": "Ayarlar",
+   "surface": "watch",
+   "html": "watch/screens/watch.02.settings.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/02-settings.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Pil %74"
+    },
+    {
+     "id": "charging",
+     "label": "Şarj oluyor"
+    },
+    {
+     "id": "usb",
+     "label": "USB güç"
+    },
+    {
+     "id": "battery-unknown",
+     "label": "Pil ölçülmedi"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.02.settings.wi-fi.0",
+     "label": "Wi-Fi",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 124,
+      "width": 148,
+      "height": 102
+     }
+    },
+    {
+     "action_id": "watch.02.settings.ses.1",
+     "label": "Ses",
+     "origin": "existing",
+     "bounds": {
+      "x": 240,
+      "y": 124,
+      "width": 148,
+      "height": 102
+     }
+    },
+    {
+     "action_id": "watch.02.settings.ekran.2",
+     "label": "Ekran",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 236,
+      "width": 148,
+      "height": 102
+     }
+    },
+    {
+     "action_id": "watch.02.settings.cihaz.3",
+     "label": "Cihaz",
+     "origin": "existing",
+     "bounds": {
+      "x": 240,
+      "y": 236,
+      "width": 148,
+      "height": 102
+     }
+    },
+    {
+     "action_id": "watch.02.settings.geri.4",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Pil göstergesi yalnız ayar sayfalarında. 2×2 karo, her biri 148×102.",
+   "back_destination": "watch.16.tool-settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.03.presentation",
+   "title": "Sunum kumandası",
+   "surface": "watch",
+   "html": "watch/screens/watch.03.presentation.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/03-presentation.png",
+   "default_state": "connected",
+   "states": [
+    {
+     "id": "connected",
+     "label": "Bağlı"
+    },
+    {
+     "id": "connecting",
+     "label": "Bağlanıyor"
+    },
+    {
+     "id": "no-wifi",
+     "label": "Wi-Fi yok"
+    },
+    {
+     "id": "error",
+     "label": "Bağlantı hatası"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.03.presentation.previous-slide",
+     "label": "Önceki",
+     "origin": "existing",
+     "bounds": {
+      "x": 40,
+      "y": 156,
+      "width": 186,
+      "height": 136
+     }
+    },
+    {
+     "action_id": "watch.03.presentation.next-slide",
+     "label": "Sonraki",
+     "origin": "existing",
+     "bounds": {
+      "x": 242,
+      "y": 156,
+      "width": 186,
+      "height": 136
+     }
+    },
+    {
+     "action_id": "watch.03.presentation.oynat-duraklat.0",
+     "label": "Oynat / Duraklat",
+     "origin": "existing",
+     "bounds": {
+      "x": 96,
+      "y": 304,
+      "width": 276,
+      "height": 62
+     }
+    },
+    {
+     "action_id": "watch.03.presentation.geri.1",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "slide",
+    "total",
+    "busy",
+    "connection_state"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Önceki karosu sarı, Sonraki karosu mavi: fiziksel tuşlarla aynı renk eşlemesi. Fiziksel sarı=önceki, mavi=sonraki değişmedi. Slayt sayacı dinamik.",
+   "back_destination": "watch.01.tools-list",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.04.wifi",
+   "title": "Wi-Fi bağlantısı",
+   "surface": "watch",
+   "html": "watch/screens/watch.04.wifi.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/04-wifi.png",
+   "default_state": "connected",
+   "states": [
+    {
+     "id": "connected",
+     "label": "Bağlı"
+    },
+    {
+     "id": "connecting",
+     "label": "Kaydedildi, bağlanıyor"
+    },
+    {
+     "id": "disconnected",
+     "label": "Bağlı değil"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.04.wifi.aglari-tara.0",
+     "label": "Ağları tara",
+     "origin": "existing",
+     "bounds": {
+      "x": 72,
+      "y": 142,
+      "width": 324,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.04.wifi.kayitli-aglar-3.1",
+     "label": "Kayıtlı ağlar (3)",
+     "origin": "existing",
+     "bounds": {
+      "x": 72,
+      "y": 210,
+      "width": 324,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.04.wifi.elle-ag-ekle.2",
+     "label": "Elle ağ ekle",
+     "origin": "existing",
+     "bounds": {
+      "x": 72,
+      "y": 278,
+      "width": 324,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.04.wifi.geri.3",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "connection_state",
+    "ssid",
+    "ip"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Durum satırı: bağlı (yeşil), bağlanıyor (sarı), bağlı değil (nötr). Kayıtlı ağ sayısı dinamik.",
+   "back_destination": "watch.02.settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.05.wifi-scan",
+   "title": "Wi-Fi ağ listesi",
+   "surface": "watch",
+   "html": "watch/screens/watch.05.wifi-scan.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/05-wifi-scan.png",
+   "default_state": "found",
+   "states": [
+    {
+     "id": "found",
+     "label": "Ağlar bulundu"
+    },
+    {
+     "id": "scanning",
+     "label": "Taranıyor"
+    },
+    {
+     "id": "none",
+     "label": "Ağ bulunamadı"
+    },
+    {
+     "id": "long",
+     "label": "Uzun ağ adı"
+    },
+    {
+     "id": "last-page",
+     "label": "Son sayfa"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.05.wifi-scan.sp548e-1010cd.0",
+     "label": "SP548E_1010CD (örnek ağ satırı)",
+     "origin": "existing",
+     "bounds": {
+      "x": 74,
+      "y": 108,
+      "width": 320,
+      "height": 58
+     }
+    },
+    {
+     "action_id": "watch.05.wifi-scan.superduper2-4.1",
+     "label": "SuperDuper2.4 (örnek ağ satırı)",
+     "origin": "existing",
+     "bounds": {
+      "x": 74,
+      "y": 172,
+      "width": 320,
+      "height": 58
+     }
+    },
+    {
+     "action_id": "watch.05.wifi-scan.superduperdeco.2",
+     "label": "SuperDuperDeco (örnek ağ satırı)",
+     "origin": "existing",
+     "bounds": {
+      "x": 74,
+      "y": 236,
+      "width": 320,
+      "height": 58
+     }
+    },
+    {
+     "action_id": "watch.05.wifi-scan.onceki.3",
+     "label": "Önceki",
+     "origin": "existing",
+     "bounds": {
+      "x": 78,
+      "y": 304,
+      "width": 64,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.05.wifi-scan.yenile.4",
+     "label": "Yenile",
+     "origin": "existing",
+     "bounds": {
+      "x": 152,
+      "y": 304,
+      "width": 164,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.05.wifi-scan.sonraki.5",
+     "label": "Sonraki",
+     "origin": "existing",
+     "bounds": {
+      "x": 326,
+      "y": 304,
+      "width": 64,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.05.wifi-scan.geri.6",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "scan_state",
+    "network_names",
+    "list_page"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "wifi.scan-sweep"
+   ],
+   "notes": "Ağ adları örnektir; gerçek adlar bayt-bayt korunur ve taşarsa üç nokta ile kırpılır. Sayfalama düğmeleri 64×60.",
+   "back_destination": "watch.04.wifi",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.06.wifi-saved",
+   "title": "Kayıtlı Wi-Fi ağları",
+   "surface": "watch",
+   "html": "watch/screens/watch.06.wifi-saved.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/06-wifi-saved.png",
+   "default_state": "two-saved",
+   "states": [
+    {
+     "id": "two-saved",
+     "label": "İki kayıt + boş yuva"
+    },
+    {
+     "id": "full",
+     "label": "Üç kayıt"
+    },
+    {
+     "id": "empty",
+     "label": "Kayıt yok"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.06.wifi-saved.1-s26.0",
+     "label": "1. profil yuvası",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 104,
+      "width": 316,
+      "height": 68
+     }
+    },
+    {
+     "action_id": "watch.06.wifi-saved.2-superduperdeco.1",
+     "label": "2. profil yuvası",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 182,
+      "width": 316,
+      "height": 68
+     }
+    },
+    {
+     "action_id": "watch.06.wifi-saved.3-yeni-ag-ekle.2",
+     "label": "3. profil yuvası",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 260,
+      "width": 316,
+      "height": 68
+     }
+    },
+    {
+     "action_id": "watch.06.wifi-saved.geri.3",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "wifi_profiles[3]"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Üç profil yuvası. Boş yuva kesik çerçeveli \"Yeni ağ ekle\".",
+   "back_destination": "watch.04.wifi",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.07.wifi-connect",
+   "title": "Wi-Fi profili ekle",
+   "surface": "watch",
+   "html": "watch/screens/watch.07.wifi-connect.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/07-wifi-connect.png",
+   "default_state": "empty",
+   "states": [
+    {
+     "id": "empty",
+     "label": "Şifre boş"
+    },
+    {
+     "id": "filled",
+     "label": "Şifre kayıtlı"
+    },
+    {
+     "id": "error-password",
+     "label": "Hata: kısa şifre"
+    },
+    {
+     "id": "error-name",
+     "label": "Hata: ağ adı"
+    },
+    {
+     "id": "long",
+     "label": "Uzun ağ adı"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.07.wifi-connect.1.1",
+     "label": "Profil 1",
+     "origin": "existing",
+     "bounds": {
+      "x": 96,
+      "y": 208,
+      "width": 88,
+      "height": 56
+     }
+    },
+    {
+     "action_id": "watch.07.wifi-connect.2.2",
+     "label": "Profil 2",
+     "origin": "existing",
+     "bounds": {
+      "x": 190,
+      "y": 208,
+      "width": 88,
+      "height": 56
+     }
+    },
+    {
+     "action_id": "watch.07.wifi-connect.3.3",
+     "label": "Profil 3",
+     "origin": "existing",
+     "bounds": {
+      "x": 284,
+      "y": 208,
+      "width": 88,
+      "height": 56
+     }
+    },
+    {
+     "action_id": "watch.07.wifi-connect.sifre-gir-acik-agsa-bos.0",
+     "label": "Şifre gir (açık ağsa boş)",
+     "origin": "existing",
+     "bounds": {
+      "x": 74,
+      "y": 108,
+      "width": 320,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.07.wifi-connect.kaydet-ve-baglan.4",
+     "label": "Kaydet ve bağlan",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 274,
+      "width": 300,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.07.wifi-connect.geri.5",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "ssid",
+    "password_present",
+    "profile_slot",
+    "notice"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Form durumları: boş / dolu / hatalı. Hata metni Kaydet düğmesinin altında, mercan renkli. Profil seçici 3×88×56.",
+   "back_destination": "watch.04.wifi",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.08.wifi-keyboard-ssid",
+   "title": "Wi-Fi klavye – ssid",
+   "surface": "watch",
+   "html": "watch/screens/watch.08.wifi-keyboard-ssid.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/08-wifi-keyboard-ssid.png",
+   "default_state": "filled",
+   "states": [
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    },
+    {
+     "id": "limit",
+     "label": "Sınırda"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.q.1",
+     "label": "Tuş “q”",
+     "origin": "existing",
+     "bounds": {
+      "x": 48,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.w.2",
+     "label": "Tuş “w”",
+     "origin": "existing",
+     "bounds": {
+      "x": 85,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.e.3",
+     "label": "Tuş “e”",
+     "origin": "existing",
+     "bounds": {
+      "x": 123,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.r.4",
+     "label": "Tuş “r”",
+     "origin": "existing",
+     "bounds": {
+      "x": 160,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.t.5",
+     "label": "Tuş “t”",
+     "origin": "existing",
+     "bounds": {
+      "x": 198,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.y.6",
+     "label": "Tuş “y”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.u.7",
+     "label": "Tuş “u”",
+     "origin": "existing",
+     "bounds": {
+      "x": 273,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.i.8",
+     "label": "Tuş “i”",
+     "origin": "existing",
+     "bounds": {
+      "x": 311,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.o.9",
+     "label": "Tuş “o”",
+     "origin": "existing",
+     "bounds": {
+      "x": 348,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.p.10",
+     "label": "Tuş “p”",
+     "origin": "existing",
+     "bounds": {
+      "x": 386,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.a.11",
+     "label": "Tuş “a”",
+     "origin": "existing",
+     "bounds": {
+      "x": 51,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.s.12",
+     "label": "Tuş “s”",
+     "origin": "existing",
+     "bounds": {
+      "x": 92,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.d.13",
+     "label": "Tuş “d”",
+     "origin": "existing",
+     "bounds": {
+      "x": 133,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.f.14",
+     "label": "Tuş “f”",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.g.15",
+     "label": "Tuş “g”",
+     "origin": "existing",
+     "bounds": {
+      "x": 215,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.h.16",
+     "label": "Tuş “h”",
+     "origin": "existing",
+     "bounds": {
+      "x": 256,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.j.17",
+     "label": "Tuş “j”",
+     "origin": "existing",
+     "bounds": {
+      "x": 297,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.k.18",
+     "label": "Tuş “k”",
+     "origin": "existing",
+     "bounds": {
+      "x": 338,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.l.19",
+     "label": "Tuş “l”",
+     "origin": "existing",
+     "bounds": {
+      "x": 379,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.z.20",
+     "label": "Tuş “z”",
+     "origin": "existing",
+     "bounds": {
+      "x": 82,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.x.21",
+     "label": "Tuş “x”",
+     "origin": "existing",
+     "bounds": {
+      "x": 126,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.c.22",
+     "label": "Tuş “c”",
+     "origin": "existing",
+     "bounds": {
+      "x": 170,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.v.23",
+     "label": "Tuş “v”",
+     "origin": "existing",
+     "bounds": {
+      "x": 214,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.b.24",
+     "label": "Tuş “b”",
+     "origin": "existing",
+     "bounds": {
+      "x": 258,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.n.25",
+     "label": "Tuş “n”",
+     "origin": "existing",
+     "bounds": {
+      "x": 302,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.m.26",
+     "label": "Tuş “m”",
+     "origin": "existing",
+     "bounds": {
+      "x": 346,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.0.27",
+     "label": "Tuş “0”",
+     "origin": "existing",
+     "bounds": {
+      "x": 40,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.1.28",
+     "label": "Tuş “1”",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.2.29",
+     "label": "Tuş “2”",
+     "origin": "existing",
+     "bounds": {
+      "x": 118,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.3.30",
+     "label": "Tuş “3”",
+     "origin": "existing",
+     "bounds": {
+      "x": 158,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.4.31",
+     "label": "Tuş “4”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.5.32",
+     "label": "Tuş “5”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.6.33",
+     "label": "Tuş “6”",
+     "origin": "existing",
+     "bounds": {
+      "x": 274,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.7.34",
+     "label": "Tuş “7”",
+     "origin": "existing",
+     "bounds": {
+      "x": 314,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.8.35",
+     "label": "Tuş “8”",
+     "origin": "existing",
+     "bounds": {
+      "x": 352,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.9.36",
+     "label": "Tuş “9”",
+     "origin": "existing",
+     "bounds": {
+      "x": 392,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.abc.37",
+     "label": "Klavye düzeni",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.bosluk.38",
+     "label": "Boşluk",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 316,
+      "width": 120,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.sil.39",
+     "label": "Sil",
+     "origin": "existing",
+     "bounds": {
+      "x": 300,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.vazgec.0",
+     "label": "Vazgeç",
+     "origin": "existing",
+     "bounds": {
+      "x": 65,
+      "y": 0,
+      "width": 338,
+      "height": 70
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-ssid.tamam.40",
+     "label": "Tamam",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "field",
+    "value",
+    "keyboard_layout",
+    "password_masked"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "key.pop",
+    "caret.blink"
+   ],
+   "notes": "Üst yay = Vazgeç, alt yay = Tamam. Tuşlar 31×35 yerine en az 34.6×40; basınca 60×60 büyüteç balonu çıkar. 37–40 tuşlu tam düzen 468 px dairede 56 px hedefe sığmaz; bu bilinçli istisnadır. Düzen tuşu abc→ABC→#?!→TR sırasını korur; aynı sayfada tuş ızgarası yerinde değişir ve data-screen-id ilgili varyanta güncellenir. Şifre alanı maskeli gösterilir.",
+   "back_destination": "watch.07.wifi-connect",
+   "gestures": "kaydırma kapalı"
+  },
+  {
+   "screen_id": "watch.08.wifi-keyboard-password",
+   "title": "Wi-Fi klavye – password",
+   "surface": "watch",
+   "html": "watch/screens/watch.08.wifi-keyboard-password.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/08-wifi-keyboard-password.png",
+   "default_state": "filled",
+   "states": [
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    },
+    {
+     "id": "limit",
+     "label": "Sınırda"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.08.wifi-keyboard-password.q.1",
+     "label": "Tuş “q”",
+     "origin": "existing",
+     "bounds": {
+      "x": 48,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.w.2",
+     "label": "Tuş “w”",
+     "origin": "existing",
+     "bounds": {
+      "x": 85,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.e.3",
+     "label": "Tuş “e”",
+     "origin": "existing",
+     "bounds": {
+      "x": 123,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.r.4",
+     "label": "Tuş “r”",
+     "origin": "existing",
+     "bounds": {
+      "x": 160,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.t.5",
+     "label": "Tuş “t”",
+     "origin": "existing",
+     "bounds": {
+      "x": 198,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.y.6",
+     "label": "Tuş “y”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.u.7",
+     "label": "Tuş “u”",
+     "origin": "existing",
+     "bounds": {
+      "x": 273,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.i.8",
+     "label": "Tuş “i”",
+     "origin": "existing",
+     "bounds": {
+      "x": 311,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.o.9",
+     "label": "Tuş “o”",
+     "origin": "existing",
+     "bounds": {
+      "x": 348,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.p.10",
+     "label": "Tuş “p”",
+     "origin": "existing",
+     "bounds": {
+      "x": 386,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.a.11",
+     "label": "Tuş “a”",
+     "origin": "existing",
+     "bounds": {
+      "x": 51,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.s.12",
+     "label": "Tuş “s”",
+     "origin": "existing",
+     "bounds": {
+      "x": 92,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.d.13",
+     "label": "Tuş “d”",
+     "origin": "existing",
+     "bounds": {
+      "x": 133,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.f.14",
+     "label": "Tuş “f”",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.g.15",
+     "label": "Tuş “g”",
+     "origin": "existing",
+     "bounds": {
+      "x": 215,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.h.16",
+     "label": "Tuş “h”",
+     "origin": "existing",
+     "bounds": {
+      "x": 256,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.j.17",
+     "label": "Tuş “j”",
+     "origin": "existing",
+     "bounds": {
+      "x": 297,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.k.18",
+     "label": "Tuş “k”",
+     "origin": "existing",
+     "bounds": {
+      "x": 338,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.l.19",
+     "label": "Tuş “l”",
+     "origin": "existing",
+     "bounds": {
+      "x": 379,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.z.20",
+     "label": "Tuş “z”",
+     "origin": "existing",
+     "bounds": {
+      "x": 82,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.x.21",
+     "label": "Tuş “x”",
+     "origin": "existing",
+     "bounds": {
+      "x": 126,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.c.22",
+     "label": "Tuş “c”",
+     "origin": "existing",
+     "bounds": {
+      "x": 170,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.v.23",
+     "label": "Tuş “v”",
+     "origin": "existing",
+     "bounds": {
+      "x": 214,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.b.24",
+     "label": "Tuş “b”",
+     "origin": "existing",
+     "bounds": {
+      "x": 258,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.n.25",
+     "label": "Tuş “n”",
+     "origin": "existing",
+     "bounds": {
+      "x": 302,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.m.26",
+     "label": "Tuş “m”",
+     "origin": "existing",
+     "bounds": {
+      "x": 346,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.0.27",
+     "label": "Tuş “0”",
+     "origin": "existing",
+     "bounds": {
+      "x": 40,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.1.28",
+     "label": "Tuş “1”",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.2.29",
+     "label": "Tuş “2”",
+     "origin": "existing",
+     "bounds": {
+      "x": 118,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.3.30",
+     "label": "Tuş “3”",
+     "origin": "existing",
+     "bounds": {
+      "x": 158,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.4.31",
+     "label": "Tuş “4”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.5.32",
+     "label": "Tuş “5”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.6.33",
+     "label": "Tuş “6”",
+     "origin": "existing",
+     "bounds": {
+      "x": 274,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.7.34",
+     "label": "Tuş “7”",
+     "origin": "existing",
+     "bounds": {
+      "x": 314,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.8.35",
+     "label": "Tuş “8”",
+     "origin": "existing",
+     "bounds": {
+      "x": 352,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.9.36",
+     "label": "Tuş “9”",
+     "origin": "existing",
+     "bounds": {
+      "x": 392,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.abc.37",
+     "label": "Klavye düzeni",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.bosluk.38",
+     "label": "Boşluk",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 316,
+      "width": 120,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.sil.39",
+     "label": "Sil",
+     "origin": "existing",
+     "bounds": {
+      "x": 300,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.vazgec.0",
+     "label": "Vazgeç",
+     "origin": "existing",
+     "bounds": {
+      "x": 65,
+      "y": 0,
+      "width": 338,
+      "height": 70
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-password.tamam.40",
+     "label": "Tamam",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "field",
+    "value",
+    "keyboard_layout",
+    "password_masked"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "key.pop",
+    "caret.blink"
+   ],
+   "notes": "Üst yay = Vazgeç, alt yay = Tamam. Tuşlar 31×35 yerine en az 34.6×40; basınca 60×60 büyüteç balonu çıkar. 37–40 tuşlu tam düzen 468 px dairede 56 px hedefe sığmaz; bu bilinçli istisnadır. Düzen tuşu abc→ABC→#?!→TR sırasını korur; aynı sayfada tuş ızgarası yerinde değişir ve data-screen-id ilgili varyanta güncellenir. Şifre alanı maskeli gösterilir.",
+   "back_destination": "watch.07.wifi-connect",
+   "gestures": "kaydırma kapalı"
+  },
+  {
+   "screen_id": "watch.08.wifi-keyboard-uppercase",
+   "title": "Wi-Fi klavye – uppercase",
+   "surface": "watch",
+   "html": "watch/screens/watch.08.wifi-keyboard-uppercase.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/08-wifi-keyboard-uppercase.png",
+   "default_state": "filled",
+   "states": [
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    },
+    {
+     "id": "limit",
+     "label": "Sınırda"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.q.1",
+     "label": "Tuş “Q”",
+     "origin": "existing",
+     "bounds": {
+      "x": 48,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.w.2",
+     "label": "Tuş “W”",
+     "origin": "existing",
+     "bounds": {
+      "x": 85,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.e.3",
+     "label": "Tuş “E”",
+     "origin": "existing",
+     "bounds": {
+      "x": 123,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.r.4",
+     "label": "Tuş “R”",
+     "origin": "existing",
+     "bounds": {
+      "x": 160,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.t.5",
+     "label": "Tuş “T”",
+     "origin": "existing",
+     "bounds": {
+      "x": 198,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.y.6",
+     "label": "Tuş “Y”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.u.7",
+     "label": "Tuş “U”",
+     "origin": "existing",
+     "bounds": {
+      "x": 273,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.i.8",
+     "label": "Tuş “I”",
+     "origin": "existing",
+     "bounds": {
+      "x": 311,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.o.9",
+     "label": "Tuş “O”",
+     "origin": "existing",
+     "bounds": {
+      "x": 348,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.p.10",
+     "label": "Tuş “P”",
+     "origin": "existing",
+     "bounds": {
+      "x": 386,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.a.11",
+     "label": "Tuş “A”",
+     "origin": "existing",
+     "bounds": {
+      "x": 51,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.s.12",
+     "label": "Tuş “S”",
+     "origin": "existing",
+     "bounds": {
+      "x": 92,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.d.13",
+     "label": "Tuş “D”",
+     "origin": "existing",
+     "bounds": {
+      "x": 133,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.f.14",
+     "label": "Tuş “F”",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.g.15",
+     "label": "Tuş “G”",
+     "origin": "existing",
+     "bounds": {
+      "x": 215,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.h.16",
+     "label": "Tuş “H”",
+     "origin": "existing",
+     "bounds": {
+      "x": 256,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.j.17",
+     "label": "Tuş “J”",
+     "origin": "existing",
+     "bounds": {
+      "x": 297,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.k.18",
+     "label": "Tuş “K”",
+     "origin": "existing",
+     "bounds": {
+      "x": 338,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.l.19",
+     "label": "Tuş “L”",
+     "origin": "existing",
+     "bounds": {
+      "x": 379,
+      "y": 184,
+      "width": 38,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.z.20",
+     "label": "Tuş “Z”",
+     "origin": "existing",
+     "bounds": {
+      "x": 82,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.x.21",
+     "label": "Tuş “X”",
+     "origin": "existing",
+     "bounds": {
+      "x": 126,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.c.22",
+     "label": "Tuş “C”",
+     "origin": "existing",
+     "bounds": {
+      "x": 170,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.v.23",
+     "label": "Tuş “V”",
+     "origin": "existing",
+     "bounds": {
+      "x": 214,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.b.24",
+     "label": "Tuş “B”",
+     "origin": "existing",
+     "bounds": {
+      "x": 258,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.n.25",
+     "label": "Tuş “N”",
+     "origin": "existing",
+     "bounds": {
+      "x": 302,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.m.26",
+     "label": "Tuş “M”",
+     "origin": "existing",
+     "bounds": {
+      "x": 346,
+      "y": 226,
+      "width": 41,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.0.27",
+     "label": "Tuş “0”",
+     "origin": "existing",
+     "bounds": {
+      "x": 40,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.1.28",
+     "label": "Tuş “1”",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.2.29",
+     "label": "Tuş “2”",
+     "origin": "existing",
+     "bounds": {
+      "x": 118,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.3.30",
+     "label": "Tuş “3”",
+     "origin": "existing",
+     "bounds": {
+      "x": 158,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.4.31",
+     "label": "Tuş “4”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.5.32",
+     "label": "Tuş “5”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.6.33",
+     "label": "Tuş “6”",
+     "origin": "existing",
+     "bounds": {
+      "x": 274,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.7.34",
+     "label": "Tuş “7”",
+     "origin": "existing",
+     "bounds": {
+      "x": 314,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.8.35",
+     "label": "Tuş “8”",
+     "origin": "existing",
+     "bounds": {
+      "x": 352,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.9.36",
+     "label": "Tuş “9”",
+     "origin": "existing",
+     "bounds": {
+      "x": 392,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.abc.37",
+     "label": "Klavye düzeni",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.bosluk.38",
+     "label": "Boşluk",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 316,
+      "width": 120,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.sil.39",
+     "label": "Sil",
+     "origin": "existing",
+     "bounds": {
+      "x": 300,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.vazgec.0",
+     "label": "Vazgeç",
+     "origin": "existing",
+     "bounds": {
+      "x": 65,
+      "y": 0,
+      "width": 338,
+      "height": 70
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-uppercase.tamam.40",
+     "label": "Tamam",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "field",
+    "value",
+    "keyboard_layout",
+    "password_masked"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "key.pop",
+    "caret.blink"
+   ],
+   "notes": "Üst yay = Vazgeç, alt yay = Tamam. Tuşlar 31×35 yerine en az 34.6×40; basınca 60×60 büyüteç balonu çıkar. 37–40 tuşlu tam düzen 468 px dairede 56 px hedefe sığmaz; bu bilinçli istisnadır. Düzen tuşu abc→ABC→#?!→TR sırasını korur; aynı sayfada tuş ızgarası yerinde değişir ve data-screen-id ilgili varyanta güncellenir. Şifre alanı maskeli gösterilir.",
+   "back_destination": "watch.07.wifi-connect",
+   "gestures": "kaydırma kapalı"
+  },
+  {
+   "screen_id": "watch.08.wifi-keyboard-symbols",
+   "title": "Wi-Fi klavye – symbols",
+   "surface": "watch",
+   "html": "watch/screens/watch.08.wifi-keyboard-symbols.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/08-wifi-keyboard-symbols.png",
+   "default_state": "filled",
+   "states": [
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    },
+    {
+     "id": "limit",
+     "label": "Sınırda"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.1",
+     "label": "Tuş “!”",
+     "origin": "existing",
+     "bounds": {
+      "x": 48,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.2",
+     "label": "Tuş “@”",
+     "origin": "existing",
+     "bounds": {
+      "x": 85,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.3",
+     "label": "Tuş “#”",
+     "origin": "existing",
+     "bounds": {
+      "x": 123,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.4",
+     "label": "Tuş “$”",
+     "origin": "existing",
+     "bounds": {
+      "x": 160,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.5",
+     "label": "Tuş “%”",
+     "origin": "existing",
+     "bounds": {
+      "x": 198,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.6",
+     "label": "Tuş “^”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.7",
+     "label": "Tuş “&”",
+     "origin": "existing",
+     "bounds": {
+      "x": 273,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.8",
+     "label": "Tuş “*”",
+     "origin": "existing",
+     "bounds": {
+      "x": 311,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.9",
+     "label": "Tuş “(”",
+     "origin": "existing",
+     "bounds": {
+      "x": 348,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.10",
+     "label": "Tuş “)”",
+     "origin": "existing",
+     "bounds": {
+      "x": 386,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.11",
+     "label": "Tuş “-”",
+     "origin": "existing",
+     "bounds": {
+      "x": 36,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.12",
+     "label": "Tuş “_”",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.13",
+     "label": "Tuş “=”",
+     "origin": "existing",
+     "bounds": {
+      "x": 116,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.14",
+     "label": "Tuş “+”",
+     "origin": "existing",
+     "bounds": {
+      "x": 156,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.15",
+     "label": "Tuş “[”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.16",
+     "label": "Tuş “]”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.17",
+     "label": "Tuş “{”",
+     "origin": "existing",
+     "bounds": {
+      "x": 276,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.18",
+     "label": "Tuş “}”",
+     "origin": "existing",
+     "bounds": {
+      "x": 316,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.19",
+     "label": "Tuş “\\”",
+     "origin": "existing",
+     "bounds": {
+      "x": 356,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.20",
+     "label": "Tuş “|”",
+     "origin": "existing",
+     "bounds": {
+      "x": 396,
+      "y": 184,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.21",
+     "label": "Tuş “;”",
+     "origin": "existing",
+     "bounds": {
+      "x": 36,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.22",
+     "label": "Tuş “:”",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.23",
+     "label": "Tuş “'”",
+     "origin": "existing",
+     "bounds": {
+      "x": 116,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.24",
+     "label": "Tuş “\"”",
+     "origin": "existing",
+     "bounds": {
+      "x": 156,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.25",
+     "label": "Tuş “,”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.26",
+     "label": "Tuş “.”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.27",
+     "label": "Tuş “<”",
+     "origin": "existing",
+     "bounds": {
+      "x": 276,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.28",
+     "label": "Tuş “>”",
+     "origin": "existing",
+     "bounds": {
+      "x": 316,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.29",
+     "label": "Tuş “/”",
+     "origin": "existing",
+     "bounds": {
+      "x": 356,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.30",
+     "label": "Tuş “?”",
+     "origin": "existing",
+     "bounds": {
+      "x": 396,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.31",
+     "label": "Tuş “`”",
+     "origin": "existing",
+     "bounds": {
+      "x": 40,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.32",
+     "label": "Tuş “~”",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.33",
+     "label": "Tuş “_”",
+     "origin": "existing",
+     "bounds": {
+      "x": 118,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.0.34",
+     "label": "Tuş “0”",
+     "origin": "existing",
+     "bounds": {
+      "x": 158,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.1.35",
+     "label": "Tuş “1”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.2.36",
+     "label": "Tuş “2”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.3.37",
+     "label": "Tuş “3”",
+     "origin": "existing",
+     "bounds": {
+      "x": 274,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.4.38",
+     "label": "Tuş “4”",
+     "origin": "existing",
+     "bounds": {
+      "x": 314,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.5.39",
+     "label": "Tuş “5”",
+     "origin": "existing",
+     "bounds": {
+      "x": 352,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.6.40",
+     "label": "Tuş “6”",
+     "origin": "existing",
+     "bounds": {
+      "x": 392,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.button.41",
+     "label": "Klavye düzeni",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.bosluk.42",
+     "label": "Boşluk",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 316,
+      "width": 120,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.sil.43",
+     "label": "Sil",
+     "origin": "existing",
+     "bounds": {
+      "x": 300,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.vazgec.0",
+     "label": "Vazgeç",
+     "origin": "existing",
+     "bounds": {
+      "x": 65,
+      "y": 0,
+      "width": 338,
+      "height": 70
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-symbols.tamam.44",
+     "label": "Tamam",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "field",
+    "value",
+    "keyboard_layout",
+    "password_masked"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "key.pop",
+    "caret.blink"
+   ],
+   "notes": "Üst yay = Vazgeç, alt yay = Tamam. Tuşlar 31×35 yerine en az 34.6×40; basınca 60×60 büyüteç balonu çıkar. 37–40 tuşlu tam düzen 468 px dairede 56 px hedefe sığmaz; bu bilinçli istisnadır. Düzen tuşu abc→ABC→#?!→TR sırasını korur; aynı sayfada tuş ızgarası yerinde değişir ve data-screen-id ilgili varyanta güncellenir. Şifre alanı maskeli gösterilir.",
+   "back_destination": "watch.07.wifi-connect",
+   "gestures": "kaydırma kapalı"
+  },
+  {
+   "screen_id": "watch.08.wifi-keyboard-turkish",
+   "title": "Wi-Fi klavye – turkish",
+   "surface": "watch",
+   "html": "watch/screens/watch.08.wifi-keyboard-turkish.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/08-wifi-keyboard-turkish.png",
+   "default_state": "filled",
+   "states": [
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    },
+    {
+     "id": "limit",
+     "label": "Sınırda"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.c.1",
+     "label": "Tuş “ç”",
+     "origin": "existing",
+     "bounds": {
+      "x": 48,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.g.2",
+     "label": "Tuş “ğ”",
+     "origin": "existing",
+     "bounds": {
+      "x": 85,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.i.3",
+     "label": "Tuş “ı”",
+     "origin": "existing",
+     "bounds": {
+      "x": 123,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.o.4",
+     "label": "Tuş “ö”",
+     "origin": "existing",
+     "bounds": {
+      "x": 160,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.s.5",
+     "label": "Tuş “ş”",
+     "origin": "existing",
+     "bounds": {
+      "x": 198,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.u.6",
+     "label": "Tuş “ü”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.c.7",
+     "label": "Tuş “Ç”",
+     "origin": "existing",
+     "bounds": {
+      "x": 273,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.g.8",
+     "label": "Tuş “Ğ”",
+     "origin": "existing",
+     "bounds": {
+      "x": 311,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.i.9",
+     "label": "Tuş “İ”",
+     "origin": "existing",
+     "bounds": {
+      "x": 348,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.o.10",
+     "label": "Tuş “Ö”",
+     "origin": "existing",
+     "bounds": {
+      "x": 386,
+      "y": 142,
+      "width": 35,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.s.11",
+     "label": "Tuş “Ş”",
+     "origin": "existing",
+     "bounds": {
+      "x": 68,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.u.12",
+     "label": "Tuş “Ü”",
+     "origin": "existing",
+     "bounds": {
+      "x": 110,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.a.13",
+     "label": "Tuş “a”",
+     "origin": "existing",
+     "bounds": {
+      "x": 152,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.b.14",
+     "label": "Tuş “b”",
+     "origin": "existing",
+     "bounds": {
+      "x": 194,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.c.15",
+     "label": "Tuş “c”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.d.16",
+     "label": "Tuş “d”",
+     "origin": "existing",
+     "bounds": {
+      "x": 278,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.e.17",
+     "label": "Tuş “e”",
+     "origin": "existing",
+     "bounds": {
+      "x": 320,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.f.18",
+     "label": "Tuş “f”",
+     "origin": "existing",
+     "bounds": {
+      "x": 362,
+      "y": 184,
+      "width": 39,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.g.19",
+     "label": "Tuş “g”",
+     "origin": "existing",
+     "bounds": {
+      "x": 36,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.h.20",
+     "label": "Tuş “h”",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.j.21",
+     "label": "Tuş “j”",
+     "origin": "existing",
+     "bounds": {
+      "x": 116,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.k.22",
+     "label": "Tuş “k”",
+     "origin": "existing",
+     "bounds": {
+      "x": 156,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.l.23",
+     "label": "Tuş “l”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.m.24",
+     "label": "Tuş “m”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.n.25",
+     "label": "Tuş “n”",
+     "origin": "existing",
+     "bounds": {
+      "x": 276,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.o.26",
+     "label": "Tuş “o”",
+     "origin": "existing",
+     "bounds": {
+      "x": 316,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.p.27",
+     "label": "Tuş “p”",
+     "origin": "existing",
+     "bounds": {
+      "x": 356,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.r.28",
+     "label": "Tuş “r”",
+     "origin": "existing",
+     "bounds": {
+      "x": 396,
+      "y": 226,
+      "width": 37,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.s.29",
+     "label": "Tuş “s”",
+     "origin": "existing",
+     "bounds": {
+      "x": 40,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.t.30",
+     "label": "Tuş “t”",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.u.31",
+     "label": "Tuş “u”",
+     "origin": "existing",
+     "bounds": {
+      "x": 118,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.v.32",
+     "label": "Tuş “v”",
+     "origin": "existing",
+     "bounds": {
+      "x": 158,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.y.33",
+     "label": "Tuş “y”",
+     "origin": "existing",
+     "bounds": {
+      "x": 196,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.z.34",
+     "label": "Tuş “z”",
+     "origin": "existing",
+     "bounds": {
+      "x": 236,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.7.35",
+     "label": "Tuş “7”",
+     "origin": "existing",
+     "bounds": {
+      "x": 274,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.8.36",
+     "label": "Tuş “8”",
+     "origin": "existing",
+     "bounds": {
+      "x": 314,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.9.37",
+     "label": "Tuş “9”",
+     "origin": "existing",
+     "bounds": {
+      "x": 352,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.0.38",
+     "label": "Tuş “0”",
+     "origin": "existing",
+     "bounds": {
+      "x": 392,
+      "y": 268,
+      "width": 36,
+      "height": 40
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.tr.39",
+     "label": "Klavye düzeni",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.bosluk.40",
+     "label": "Boşluk",
+     "origin": "existing",
+     "bounds": {
+      "x": 174,
+      "y": 316,
+      "width": 120,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.sil.41",
+     "label": "Sil",
+     "origin": "existing",
+     "bounds": {
+      "x": 300,
+      "y": 316,
+      "width": 84,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.vazgec.0",
+     "label": "Vazgeç",
+     "origin": "existing",
+     "bounds": {
+      "x": 65,
+      "y": 0,
+      "width": 338,
+      "height": 70
+     }
+    },
+    {
+     "action_id": "watch.08.wifi-keyboard-turkish.tamam.42",
+     "label": "Tamam",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "field",
+    "value",
+    "keyboard_layout",
+    "password_masked"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "key.pop",
+    "caret.blink"
+   ],
+   "notes": "Üst yay = Vazgeç, alt yay = Tamam. Tuşlar 31×35 yerine en az 34.6×40; basınca 60×60 büyüteç balonu çıkar. 37–40 tuşlu tam düzen 468 px dairede 56 px hedefe sığmaz; bu bilinçli istisnadır. Düzen tuşu abc→ABC→#?!→TR sırasını korur; aynı sayfada tuş ızgarası yerinde değişir ve data-screen-id ilgili varyanta güncellenir. Şifre alanı maskeli gösterilir.",
+   "back_destination": "watch.07.wifi-connect",
+   "gestures": "kaydırma kapalı"
+  },
+  {
+   "screen_id": "watch.09.sound",
+   "title": "Ses seviyesi",
+   "surface": "watch",
+   "html": "watch/screens/watch.09.sound.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/09-sound.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    },
+    {
+     "id": "testing",
+     "label": "Kısa ses çalınıyor"
+    },
+    {
+     "id": "busy",
+     "label": "Ses meşgul"
+    },
+    {
+     "id": "min",
+     "label": "En düşük"
+    },
+    {
+     "id": "max",
+     "label": "En yüksek"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.09.sound.volume-slider",
+     "label": "Ses sürgüsü",
+     "origin": "existing",
+     "bounds": {
+      "x": 142,
+      "y": 176,
+      "width": 184,
+      "height": 68
+     }
+    },
+    {
+     "action_id": "watch.09.sound.button.0",
+     "label": "− (ses azalt)",
+     "origin": "existing",
+     "bounds": {
+      "x": 62,
+      "y": 176,
+      "width": 68,
+      "height": 68
+     }
+    },
+    {
+     "action_id": "watch.09.sound.button.1",
+     "label": "+ (ses artır)",
+     "origin": "existing",
+     "bounds": {
+      "x": 338,
+      "y": 176,
+      "width": 68,
+      "height": 68
+     }
+    },
+    {
+     "action_id": "watch.09.sound.sesi-dene.2",
+     "label": "Sesi dene",
+     "origin": "existing",
+     "bounds": {
+      "x": 124,
+      "y": 258,
+      "width": 220,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.09.sound.geri.3",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "volume_percent",
+    "test_state"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "ring.value",
+    "slider.drag"
+   ],
+   "notes": "Kenar halkası değeri gösterir (yalnız gösterge). Kaydırıcı yatay ve kalın: genel kaydırma hareketiyle karışmaz. −/+ 10’luk adım (kaynakla aynı). Yüzde dinamik.",
+   "back_destination": "watch.02.settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.10.meeting",
+   "title": "Toplantı kaydı",
+   "surface": "watch",
+   "html": "watch/screens/watch.10.meeting.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/10-meeting.png",
+   "default_state": "idle",
+   "states": [
+    {
+     "id": "idle",
+     "label": "Bekliyor"
+    },
+    {
+     "id": "starting",
+     "label": "Bağlanıyor"
+    },
+    {
+     "id": "recording",
+     "label": "Kaydediyor"
+    },
+    {
+     "id": "paused",
+     "label": "Ara verilmiş"
+    },
+    {
+     "id": "finishing",
+     "label": "Bitiriliyor"
+    },
+    {
+     "id": "processing",
+     "label": "İşleniyor"
+    },
+    {
+     "id": "delegated",
+     "label": "Notlar iletildi"
+    },
+    {
+     "id": "failed",
+     "label": "Hata"
+    },
+    {
+     "id": "muted",
+     "label": "Mikrofon kapalı"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.10.meeting.ara-ver",
+     "label": "Ara ver / Devam et",
+     "origin": "new",
+     "bounds": {
+      "x": 80,
+      "y": 196,
+      "width": 308,
+      "height": 62
+     },
+     "description": "Kayıt sırasında duraklat / sürdür. Cihazda mevcut (WatchMeetingUI.h, y 224–275); pakette yalnız anlık görüntüde yoktu."
+    },
+    {
+     "action_id": "watch.10.meeting.bitir",
+     "label": "Bitir ve e-posta hazırla",
+     "origin": "new",
+     "bounds": {
+      "x": 80,
+      "y": 268,
+      "width": 308,
+      "height": 62
+     },
+     "description": "Kaydı bitirir ve not hazırlığını başlatır. Cihazda mevcut (WatchMeetingUI.h, y 291–342)."
+    },
+    {
+     "action_id": "watch.10.meeting.kaydi-baslat.0",
+     "label": "Kaydı başlat",
+     "origin": "existing",
+     "bounds": {
+      "x": 80,
+      "y": 208,
+      "width": 308,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.10.meeting.geri.1",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "phase",
+    "elapsed_seconds",
+    "error",
+    "upload_progress"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "meeting.rec-pulse",
+    "rec.dot-blink",
+    "progress.indeterminate",
+    "meeting.upload-progress"
+   ],
+   "notes": "Kayıt evreleri kaynakla birebir. Kayıtta kırmızı nabız halkası döner; ekran terk edilince durur. \"Ara ver / Devam et\" ve \"Bitir ve e-posta hazırla\" cihazda zaten var, pakette yalnız anlık görüntüde yoktu; yeni action_id ile listelendi. Mikrofon kapalıyken nötr bilgi satırı (hata rengi yok). Aktarım yüzdesi dinamik.",
+   "back_destination": "watch.16.tool-meeting",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.12.appearance",
+   "title": "Görünüm ayarları",
+   "surface": "watch",
+   "html": "watch/screens/watch.12.appearance.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/12-appearance.png",
+   "default_state": "ai_robo",
+   "states": [
+    {
+     "id": "ai_robo",
+     "label": "AI Robo seçili"
+    },
+    {
+     "id": "maylo",
+     "label": "Maylo seçili"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.12.appearance.ai-robo.0",
+     "label": "AI Robo",
+     "origin": "existing",
+     "bounds": {
+      "x": 78,
+      "y": 108,
+      "width": 150,
+      "height": 104
+     }
+    },
+    {
+     "action_id": "watch.12.appearance.maylo.1",
+     "label": "Maylo",
+     "origin": "existing",
+     "bounds": {
+      "x": 240,
+      "y": 108,
+      "width": 150,
+      "height": 104
+     }
+    },
+    {
+     "action_id": "watch.12.appearance.animasyonu-dene.2",
+     "label": "Animasyonu dene",
+     "origin": "existing",
+     "bounds": {
+      "x": 78,
+      "y": 226,
+      "width": 312,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.12.appearance.geri.3",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "avatar_theme"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Yalnız ayar sayfası tasarlandı; yüz çizimi / ifade animasyonu yok ve değiştirilmedi. Kartlarda yüz görseli bilinçli olarak kullanılmadı.",
+   "back_destination": "watch.31.display-settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.14.haptics",
+   "title": "Titreşim",
+   "surface": "watch",
+   "html": "watch/screens/watch.14.haptics.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/14-haptics.png",
+   "default_state": "on",
+   "states": [
+    {
+     "id": "on",
+     "label": "Açık"
+    },
+    {
+     "id": "off",
+     "label": "Kapalı"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.14.haptics.titresim-acik.0",
+     "label": "Titreşim: Açık / Kapalı",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 112,
+      "width": 316,
+      "height": 76
+     }
+    },
+    {
+     "action_id": "watch.14.haptics.titresimi-dene.1",
+     "label": "Titreşimi dene",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 200,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.14.haptics.geri.2",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "haptics_enabled"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "switch.toggle"
+   ],
+   "notes": "Aç/kapa satırı gerçek anahtar bileşeni (140 ms). Mevcut titreşim geri bildirimi korunur.",
+   "back_destination": "watch.30.device-settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.15.bluetooth",
+   "title": "Bluetooth bağlantısı",
+   "surface": "watch",
+   "html": "watch/screens/watch.15.bluetooth.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/15-bluetooth.png",
+   "default_state": "ready",
+   "states": [
+    {
+     "id": "ready",
+     "label": "Açık · bağlı değil"
+    },
+    {
+     "id": "pairing",
+     "label": "Eşleştiriliyor"
+    },
+    {
+     "id": "secure",
+     "label": "Bağlı · güvenli"
+    },
+    {
+     "id": "off",
+     "label": "Kapalı"
+    },
+    {
+     "id": "error",
+     "label": "Hata"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.15.bluetooth.yeni-cihaz-eslestir.0",
+     "label": "Yeni cihaz eşleştir / Eşleştirmeyi kapat",
+     "origin": "existing",
+     "bounds": {
+      "x": 78,
+      "y": 218,
+      "width": 312,
+      "height": 68
+     }
+    },
+    {
+     "action_id": "watch.15.bluetooth.bluetoothu-kapat.1",
+     "label": "Bluetooth’u kapat",
+     "origin": "existing",
+     "bounds": {
+      "x": 96,
+      "y": 298,
+      "width": 276,
+      "height": 62
+     }
+    },
+    {
+     "action_id": "watch.15.bluetooth.geri.2",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "enabled",
+    "connected",
+    "secure",
+    "pairing",
+    "pairing_pin"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "bluetooth.pairing-pulse"
+   ],
+   "notes": "Bağlantı durumları: bağlı / bağlanıyor (eşleştirme) / bağlı değil / kapalı. Eşleştirme kodu örnektir ve dinamiktir. İki düğme artık üst üste binmiyor.",
+   "back_destination": "watch.30.device-settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-clock",
+   "title": "Araç kartı – clock",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-clock.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-clock.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-clock.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-presentation",
+   "title": "Araç kartı – presentation",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-presentation.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-presentation.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-presentation.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-meeting",
+   "title": "Araç kartı – meeting",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-meeting.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-meeting.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-meeting.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-nightclub",
+   "title": "Araç kartı – nightclub",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-nightclub.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-nightclub.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-nightclub.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-performance",
+   "title": "Araç kartı – performance",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-performance.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-performance.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-performance.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-decision-wheel",
+   "title": "Araç kartı – decision-wheel",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-decision-wheel.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-decision-wheel.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-decision-wheel.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-truth-dare",
+   "title": "Araç kartı – truth-dare",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-truth-dare.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-truth-dare.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-truth-dare.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-settings",
+   "title": "Araç kartı – settings",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-settings.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-settings.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-settings.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-podcast",
+   "title": "Araç kartı – podcast",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-podcast.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-podcast.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-podcast.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-claude",
+   "title": "Araç kartı – claude",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-claude.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-claude.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-claude.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-accounts",
+   "title": "Araç kartı – accounts",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-accounts.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-accounts.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-accounts.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-dice",
+   "title": "Araç kartı – dice",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-dice.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-dice.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-dice.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.16.tool-level",
+   "title": "Araç kartı – level",
+   "surface": "watch",
+   "html": "watch/screens/watch.16.tool-level.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/16-tool-level.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.16.tool-level.open",
+     "label": "Aracı aç",
+     "origin": "existing",
+     "bounds": {
+      "x": 95,
+      "y": 100,
+      "width": 278,
+      "height": 230
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "tool_index",
+    "tool_title",
+    "tool_description"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "carousel.dots"
+   ],
+   "notes": "Karusel: parmakla birlikte kayar, bırakınca 120–220 ms yerine oturur. 13 kart aynı düzeni paylaşır; sayfa noktaları alt yayı izler. Başlık, açıklama ve sıra dinamik.",
+   "back_destination": "face",
+   "gestures": "yatay: araç kartları arasında yerinde; dikey: hızlı ayarlar / yüz"
+  },
+  {
+   "screen_id": "watch.17.clock",
+   "title": "Masaüstü saat",
+   "surface": "watch",
+   "html": "watch/screens/watch.17.clock.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/17-clock.png",
+   "default_state": "alarm-on",
+   "states": [
+    {
+     "id": "alarm-on",
+     "label": "Alarm açık"
+    },
+    {
+     "id": "alarm-off",
+     "label": "Alarm kapalı"
+    },
+    {
+     "id": "unknown",
+     "label": "Saat bilinmiyor"
+    },
+    {
+     "id": "night",
+     "label": "Gece (kısık)"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.17.clock.alarm-18-03.0",
+     "label": "Alarm (saat) / Alarmı ayarla",
+     "origin": "existing",
+     "bounds": {
+      "x": 94,
+      "y": 296,
+      "width": 280,
+      "height": 68
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "local_time",
+    "date",
+    "alarm_enabled"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Siyah zemin, büyük tabular rakamlar. Saat ve tarih dinamik; görsele gömülmedi. Geri: yatay kaydırma (karusel) – ekrana yeni düğme eklenmedi.",
+   "back_destination": "watch.16.tool-clock",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.18.alarm-settings",
+   "title": "Alarm ayarları",
+   "surface": "watch",
+   "html": "watch/screens/watch.18.alarm-settings.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/18-alarm-settings.png",
+   "default_state": "on",
+   "states": [
+    {
+     "id": "on",
+     "label": "Açık · her gün"
+    },
+    {
+     "id": "weekdays",
+     "label": "Açık · hafta içi"
+    },
+    {
+     "id": "off",
+     "label": "Kapalı"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.18.alarm-settings.button.1",
+     "label": "Saat +",
+     "origin": "existing",
+     "bounds": {
+      "x": 110,
+      "y": 78,
+      "width": 96,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.18.alarm-settings.button.3",
+     "label": "Dakika +",
+     "origin": "existing",
+     "bounds": {
+      "x": 262,
+      "y": 78,
+      "width": 96,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.18.alarm-settings.button.0",
+     "label": "Saat −",
+     "origin": "existing",
+     "bounds": {
+      "x": 110,
+      "y": 208,
+      "width": 96,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.18.alarm-settings.button.2",
+     "label": "Dakika −",
+     "origin": "existing",
+     "bounds": {
+      "x": 262,
+      "y": 208,
+      "width": 96,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.18.alarm-settings.alarm-acik.4",
+     "label": "Alarm: Açık / Kapalı",
+     "origin": "existing",
+     "bounds": {
+      "x": 72,
+      "y": 284,
+      "width": 164,
+      "height": 62
+     }
+    },
+    {
+     "action_id": "watch.18.alarm-settings.her-gun.5",
+     "label": "Her gün / Hafta içi",
+     "origin": "existing",
+     "bounds": {
+      "x": 244,
+      "y": 284,
+      "width": 152,
+      "height": 62
+     }
+    },
+    {
+     "action_id": "watch.18.alarm-settings.geri.6",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "alarm_time",
+    "days",
+    "enabled"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "switch.toggle"
+   ],
+   "notes": "Saat ve dakika ayrı sütun: + üstte, − altta (96×60). Eskiden 70×43 idi. Saat değeri dinamik.",
+   "back_destination": "watch.17.clock",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.19.message-help",
+   "title": "Renkli mesaj yönergeleri",
+   "surface": "watch",
+   "html": "watch/screens/watch.19.message-help.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/19-message-help.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [],
+   "dynamic_fields": [],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Bilgi ekranı; kontrol yok. Örnek kelimeler gerçek metindir (resim değil). Adres dinamik alan.",
+   "back_destination": "watch.16.tool-performance",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.20.alarm-ringing",
+   "title": "Alarm uyarı ekranı",
+   "surface": "watch",
+   "html": "watch/screens/watch.20.alarm-ringing.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/20-alarm-ringing.png",
+   "default_state": "ringing",
+   "states": [
+    {
+     "id": "ringing",
+     "label": "Çalıyor"
+    },
+    {
+     "id": "silent-test",
+     "label": "Sessiz deneme"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.20.alarm-ringing.ertele.0",
+     "label": "Ertele",
+     "origin": "existing",
+     "bounds": {
+      "x": 62,
+      "y": 268,
+      "width": 154,
+      "height": 80
+     }
+    },
+    {
+     "action_id": "watch.20.alarm-ringing.kapat.1",
+     "label": "Kapat",
+     "origin": "existing",
+     "bounds": {
+      "x": 228,
+      "y": 268,
+      "width": 178,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "alarm_time",
+    "snooze_minutes"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "alarm.pulse"
+   ],
+   "notes": "Nabız halkaları 1,6 sn döngü; ekran terk edilince durur. Kapat daha büyük ve birincil; Ertele süresi dinamik. Alarm çalarken kaydırma kapalı (kaynakla aynı).",
+   "back_destination": "watch.17.clock",
+   "gestures": "kaydırma kapalı"
+  },
+  {
+   "screen_id": "watch.21.quick-settings",
+   "title": "Hızlı ayarlar",
+   "surface": "watch",
+   "html": "watch/screens/watch.21.quick-settings.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/21-quick-settings.png",
+   "default_state": "mic-off",
+   "states": [
+    {
+     "id": "mic-off",
+     "label": "Mikrofon kapalı"
+    },
+    {
+     "id": "mic-on",
+     "label": "Mikrofon açık"
+    },
+    {
+     "id": "charging",
+     "label": "Şarj oluyor"
+    },
+    {
+     "id": "battery-unknown",
+     "label": "Pil ölçülmedi"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.21.quick-settings.mik-ac.0",
+     "label": "Mik. aç / Mik. kapat",
+     "origin": "existing",
+     "bounds": {
+      "x": 78,
+      "y": 122,
+      "width": 150,
+      "height": 98
+     }
+    },
+    {
+     "action_id": "watch.21.quick-settings.parlaklik.1",
+     "label": "Parlaklık (kademe değiştir)",
+     "origin": "existing",
+     "bounds": {
+      "x": 240,
+      "y": 122,
+      "width": 150,
+      "height": 98
+     }
+    },
+    {
+     "action_id": "watch.21.quick-settings.ses.2",
+     "label": "Ses",
+     "origin": "existing",
+     "bounds": {
+      "x": 78,
+      "y": 230,
+      "width": 150,
+      "height": 98
+     }
+    },
+    {
+     "action_id": "watch.21.quick-settings.bluetooth.3",
+     "label": "Bluetooth",
+     "origin": "existing",
+     "bounds": {
+      "x": 240,
+      "y": 230,
+      "width": 150,
+      "height": 98
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "battery_percent",
+    "charging",
+    "microphone_default_muted"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "nav.vertical",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Mikrofon kapalı durumu nötr gridir; hata/bozuk bağlantı gibi görünmez ve sürekli \"MIC OFF\" yazısı yoktur. Parlaklık karosu 4 kademe arasında döner (kaynakla aynı), değer dinamik. Pil yalnız ayar sayfalarında.",
+   "back_destination": "face",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.22.decision-wheel",
+   "title": "Karar çarkı",
+   "surface": "watch",
+   "html": "watch/screens/watch.22.decision-wheel.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/22-decision-wheel.png",
+   "default_state": "yes",
+   "states": [
+    {
+     "id": "yes",
+     "label": "Sonuç: EVET"
+    },
+    {
+     "id": "no",
+     "label": "Sonuç: HAYIR"
+    },
+    {
+     "id": "spinning",
+     "label": "Dönüyor"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.22.decision-wheel.spin",
+     "label": "Çarkı çevir",
+     "origin": "existing",
+     "bounds": {
+      "x": 44,
+      "y": 46,
+      "width": 380,
+      "height": 380
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "angle",
+    "spinning",
+    "result"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "decision.spin",
+    "decision.result"
+   ],
+   "notes": "Sağ yarı yeşil = EVET, sol yarı kırmızı = HAYIR (WatchPlayCore.h ile aynı). Ok ve sonuç aynı açıdan hesaplanır; bitişte tüm zemin 240 ms içinde sonucun tonuna döner, kaybeden yarı soluklaşır. Prototipte hedef açı dikey sınırın ±8° yakınına düşmez; böylece okun durduğu renk gözle de nettir. Tüm ekran tek dokunma hedefidir.",
+   "back_destination": "watch.16.tool-decision-wheel",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.23.truth-dare",
+   "title": "Doğruluk / Cesaret",
+   "surface": "watch",
+   "html": "watch/screens/watch.23.truth-dare.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/23-truth-dare.png",
+   "default_state": "idle",
+   "states": [
+    {
+     "id": "idle",
+     "label": "Bekliyor"
+    },
+    {
+     "id": "spinning",
+     "label": "Şişe dönüyor"
+    },
+    {
+     "id": "truth",
+     "label": "Doğruluk sorusu"
+    },
+    {
+     "id": "dare",
+     "label": "Cesaret görevi"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.23.truth-dare.spin-bottle",
+     "label": "Şişeyi çevir",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 84,
+      "width": 300,
+      "height": 220
+     }
+    },
+    {
+     "action_id": "watch.23.truth-dare.dogruluk.0",
+     "label": "Doğruluk",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 312,
+      "width": 146,
+      "height": 62
+     }
+    },
+    {
+     "action_id": "watch.23.truth-dare.cesaret.1",
+     "label": "Cesaret",
+     "origin": "existing",
+     "bounds": {
+      "x": 238,
+      "y": 312,
+      "width": 146,
+      "height": 62
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "angle",
+    "spinning",
+    "truth_or_dare",
+    "question"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "bottle.spin",
+    "bottle.point-hold",
+    "bottle.reveal"
+   ],
+   "notes": "Şişe 3,3 sn döner ve 12 noktadan birini tam gösterecek açıda durur; işaret edilen nokta yanar ve 650 ms görünür kalır, sonra soru kartı 240 ms’de gelir. Dönüş sırasında iki düğme gizlenir (kaynakla aynı). Sorular cihazdaki yerel listeden gelir; buradakiler o listeden örnektir. \"spin-bottle\" kaynakta ayrı bir dokunma işleyicisine sahip değil: prototipte olayı üretir ve son seçilen türle yeniden çevirir; seçim yoksa iki düğmeyi vurgular.",
+   "back_destination": "watch.16.tool-truth-dare",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.24.podcast",
+   "title": "Gece dinle",
+   "surface": "watch",
+   "html": "watch/screens/watch.24.podcast.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/24-podcast.png",
+   "default_state": "idle",
+   "states": [
+    {
+     "id": "idle",
+     "label": "Boş"
+    },
+    {
+     "id": "ready",
+     "label": "Hazır (adres var)"
+    },
+    {
+     "id": "preparing",
+     "label": "Hazırlanıyor"
+    },
+    {
+     "id": "playing",
+     "label": "Çalıyor"
+    },
+    {
+     "id": "paused",
+     "label": "Duraklatıldı"
+    },
+    {
+     "id": "stopping",
+     "label": "Durduruluyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata"
+    },
+    {
+     "id": "long",
+     "label": "Uzun başlık"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.24.podcast.oynat.0",
+     "label": "Oynat / Duraklat / Devam et",
+     "origin": "existing",
+     "bounds": {
+      "x": 84,
+      "y": 318,
+      "width": 146,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.24.podcast.durdur.1",
+     "label": "Durdur",
+     "origin": "existing",
+     "bounds": {
+      "x": 238,
+      "y": 318,
+      "width": 146,
+      "height": 60
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "title",
+    "playing",
+    "paused",
+    "seconds",
+    "sleep_minutes",
+    "error"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "ring.value",
+    "podcast.eq"
+   ],
+   "notes": "Kenar halkası uyku zamanlayıcısının kalan süresini gösterir (dinamik). Ekolayzır çubukları yalnız çalarken hareket eder; ekran terk edilince durur. Süre ve başlık dinamik.",
+   "back_destination": "watch.16.tool-podcast",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.25.claude-reader",
+   "title": "Claude yanıt okuyucu",
+   "surface": "watch",
+   "html": "watch/screens/watch.25.claude-reader.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/25-claude-reader.png",
+   "default_state": "reply",
+   "states": [
+    {
+     "id": "reply",
+     "label": "Yanıt (uzun metin)"
+    },
+    {
+     "id": "connecting",
+     "label": "Bağlanıyor"
+    },
+    {
+     "id": "empty",
+     "label": "Bağlı · içerik yok"
+    },
+    {
+     "id": "recording",
+     "label": "Dinliyor"
+    },
+    {
+     "id": "uploading",
+     "label": "Mac’e gönderiliyor"
+    },
+    {
+     "id": "transcribing",
+     "label": "Yazıya çevriliyor"
+    },
+    {
+     "id": "draft",
+     "label": "Taslak"
+    },
+    {
+     "id": "sending",
+     "label": "Sohbete gönderiliyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata"
+    },
+    {
+     "id": "muted",
+     "label": "Mikrofon kapalı"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.25.claude-reader.dictation-toggle",
+     "label": "Mikrofona dokun: kaydı başlat / bitir ve gönder",
+     "origin": "existing",
+     "bounds": {
+      "x": 194,
+      "y": 326,
+      "width": 80,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "reply_text",
+    "scroll_offset",
+    "dictation_state",
+    "microphone_default_muted"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "rec.dot-blink",
+    "progress.indeterminate",
+    "reader.scroll",
+    "reader.mic-pulse",
+    "reader.working-arc"
+   ],
+   "notes": "Metin parmakla birlikte dikey kayar (ataletli); bu ekranda dikey kaydırma metne aittir, yatay kaydırma karusele. Sağ kenardaki ince yay kaydırma konumunu gösterir. Mikrofon 80 px; dinlerken nabız, çalışırken dönen yay. Mikrofon kapalı durumu nötr; hata gibi görünmez. Örnek metin kurgudur, gerçek sohbet içeriği yoktur.",
+   "back_destination": "watch.16.tool-claude",
+   "gestures": "yatay: araç karuseli; dikey: metin kaydırma"
+  },
+  {
+   "screen_id": "watch.26.account-dashboard",
+   "title": "Hesaplar",
+   "surface": "watch",
+   "html": "watch/screens/watch.26.account-dashboard.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/26-account-dashboard.png",
+   "default_state": "data",
+   "states": [
+    {
+     "id": "data",
+     "label": "Veri var"
+    },
+    {
+     "id": "empty",
+     "label": "Veri yok"
+    },
+    {
+     "id": "partial",
+     "label": "Yalnız biri"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    }
+   ],
+   "actions": [],
+   "dynamic_fields": [
+    "local_time",
+    "claude_usage",
+    "chatgpt_usage",
+    "data_available"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Kullanım değerleri tarayıcı sayfasında görünen serbest metindir; sayı varsayılmaz, grafik uydurulmaz. Veri yoksa nötr boş durum. Kontrol yok; saat dinamik.",
+   "back_destination": "watch.16.tool-accounts",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.27.performance",
+   "title": "Performans",
+   "surface": "watch",
+   "html": "watch/screens/watch.27.performance.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/27-performance.png",
+   "default_state": "idle",
+   "states": [
+    {
+     "id": "idle",
+     "label": "Bekliyor"
+    },
+    {
+     "id": "active",
+     "label": "Ölçülüyor"
+    },
+    {
+     "id": "rhythm",
+     "label": "Ritim bulundu"
+    },
+    {
+     "id": "finished",
+     "label": "Bitti · puan"
+    },
+    {
+     "id": "error",
+     "label": "Hata"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.27.performance.baslat.0",
+     "label": "Başlat / Bitir",
+     "origin": "existing",
+     "bounds": {
+      "x": 110,
+      "y": 326,
+      "width": 248,
+      "height": 58
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "elapsed_seconds",
+    "sound_level",
+    "motion_level",
+    "score",
+    "active"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "performance.live-chart"
+   ],
+   "notes": "Canlı grafik: camgöbeği = hareket, pembe = ses seviyesi. Okunmayan dip not (\"Eğlencelik · detaylar telefonda\") saatten kaldırıldı; aynı bilgi telefon sayfasında duruyor. Hata metni durum satırında gösterilir.",
+   "back_destination": "watch.16.tool-performance",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.28.dice",
+   "title": "Zar",
+   "surface": "watch",
+   "html": "watch/screens/watch.28.dice.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/28-dice.png",
+   "default_state": "one",
+   "states": [
+    {
+     "id": "one",
+     "label": "Tek zar"
+    },
+    {
+     "id": "two",
+     "label": "İki zar"
+    },
+    {
+     "id": "rolling",
+     "label": "Atılıyor"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.28.dice.roll",
+     "label": "Zar at",
+     "origin": "existing",
+     "bounds": {
+      "x": 90,
+      "y": 106,
+      "width": 288,
+      "height": 190
+     }
+    },
+    {
+     "action_id": "watch.28.dice.1-zar.0",
+     "label": "1 zar",
+     "origin": "existing",
+     "bounds": {
+      "x": 88,
+      "y": 306,
+      "width": 140,
+      "height": 60
+     }
+    },
+    {
+     "action_id": "watch.28.dice.2-zar.1",
+     "label": "2 zar",
+     "origin": "existing",
+     "bounds": {
+      "x": 240,
+      "y": 306,
+      "width": 140,
+      "height": 60
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "dice_count",
+    "die_1",
+    "die_2",
+    "rolling"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "dice.roll",
+    "dice.settle"
+   ],
+   "notes": "Atış 1300 ms: yüzler 85 ms’de bir değişir, zar hafifçe sallanır; bitişte 160 ms \"oturma\". Gösterilen son yüz(ler) ile toplam aynı değerden hesaplanır. Zar alanına dokunmak veya sallamak atar; 1 zar / 2 zar seçimi de atar (kaynakla aynı).",
+   "back_destination": "watch.16.tool-dice",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.29.level",
+   "title": "Denge ölçer",
+   "surface": "watch",
+   "html": "watch/screens/watch.29.level.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/29-level.png",
+   "default_state": "tilted",
+   "states": [
+    {
+     "id": "tilted",
+     "label": "Eğik"
+    },
+    {
+     "id": "flat",
+     "label": "Düz"
+    }
+   ],
+   "actions": [],
+   "dynamic_fields": [
+    "tilt_x",
+    "tilt_y",
+    "flat"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "level.bubble"
+   ],
+   "notes": "Kabarcık eğimi 80 ms yumuşatmayla izler; ±0,04 g içinde yeşile döner ve \"Düz\" yazar. Prototipte eğim, ekranda sürükleyerek benzetilir. Açılar dinamik.",
+   "back_destination": "watch.16.tool-level",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.30.device-settings",
+   "title": "Cihaz ayarları",
+   "surface": "watch",
+   "html": "watch/screens/watch.30.device-settings.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/30-device-settings.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.30.device-settings.bluetooth.0",
+     "label": "Bluetooth",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 104,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.30.device-settings.titresim.1",
+     "label": "Titreşim",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 186,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.30.device-settings.saat-ve-alarm.2",
+     "label": "Saat ve alarm",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 268,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.30.device-settings.geri.3",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Üç satır 72 px, ikon rozetli.",
+   "back_destination": "watch.02.settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.31.display-settings",
+   "title": "Ekran ve görünüm",
+   "surface": "watch",
+   "html": "watch/screens/watch.31.display-settings.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/31-display-settings.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.31.display-settings.parlaklik.0",
+     "label": "Parlaklık",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 104,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.31.display-settings.yuz-gorunumu.1",
+     "label": "Yüz görünümü",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 186,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.31.display-settings.saat-ve-gece.2",
+     "label": "Saat ve gece",
+     "origin": "existing",
+     "bounds": {
+      "x": 76,
+      "y": 268,
+      "width": 316,
+      "height": 72
+     }
+    },
+    {
+     "action_id": "watch.31.display-settings.geri.3",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle"
+   ],
+   "notes": "Üç satır 72 px, ikon rozetli.",
+   "back_destination": "watch.02.settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "watch.32.brightness",
+   "title": "Parlaklık",
+   "surface": "watch",
+   "html": "watch/screens/watch.32.brightness.html",
+   "design_size": {
+    "width": 468,
+    "height": 468,
+    "clip": "circle",
+    "safe_radius": 210
+   },
+   "status": "redesigned",
+   "reference_image": "watch/32-brightness.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Varsayılan"
+    },
+    {
+     "id": "min",
+     "label": "En düşük"
+    },
+    {
+     "id": "max",
+     "label": "En yüksek"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "watch.32.brightness.button.0",
+     "label": "− (parlaklık azalt)",
+     "origin": "existing",
+     "bounds": {
+      "x": 78,
+      "y": 206,
+      "width": 96,
+      "height": 96
+     }
+    },
+    {
+     "action_id": "watch.32.brightness.button.1",
+     "label": "+ (parlaklık artır)",
+     "origin": "existing",
+     "bounds": {
+      "x": 294,
+      "y": 206,
+      "width": 96,
+      "height": 96
+     }
+    },
+    {
+     "action_id": "watch.32.brightness.geri.2",
+     "label": "Geri",
+     "origin": "existing",
+     "bounds": {
+      "x": 55,
+      "y": 388,
+      "width": 358,
+      "height": 80
+     }
+    }
+   ],
+   "dynamic_fields": [
+    "brightness_percent"
+   ],
+   "animations": [
+    "nav.forward",
+    "nav.back",
+    "press",
+    "swipe.drag",
+    "swipe.settle",
+    "ring.value"
+   ],
+   "notes": "−/+ 96 px daire, 10’luk adım; alt sınır korunur (kaynakta 10/255). Kenar halkası ve yüzde dinamik.",
+   "back_destination": "watch.31.display-settings",
+   "gestures": "yatay: araç karuseli; yukarı: hızlı ayarlar; aşağı: yüz"
+  },
+  {
+   "screen_id": "web.home",
+   "title": "Merhaba, ben Maylo.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.home.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/home.png",
+   "default_state": "connected",
+   "states": [
+    {
+     "id": "connected",
+     "label": "Bağlı"
+    },
+    {
+     "id": "connecting",
+     "label": "Bağlanıyor"
+    },
+    {
+     "id": "disconnected",
+     "label": "Bağlı değil"
+    },
+    {
+     "id": "long",
+     "label": "Uzun konuşma"
+    },
+    {
+     "id": "note-draft",
+     "label": "Telefon notu: taslak açıldı"
+    },
+    {
+     "id": "note-error",
+     "label": "Telefon notu: açılamadı"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.home.wake",
+     "label": "Yüze dön",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.home.mute",
+     "label": "Mikrofonu aç / kapat",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.home.control-2",
+     "label": "Birlikte ne yapalım?",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.home.control-3",
+     "label": "Bir şey söyle",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Bağlantı: bağlı / bağlanıyor / bağlı değil. Mikrofon durumu nötr bir düğmedir; üst bilgide artık \"Mikrofon kapalı\" kırmızı nokta ile gösterilmez. Telefon notu Samsung Notes’a taslak aktarımıdır: mesaj \"taslak açıldı\" der, kalıcı kayıt doğrulanmadan \"kaydedildi\" denmez."
+  },
+  {
+   "screen_id": "web.tools",
+   "title": "Bir mod seç.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.tools.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/tools.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Bağlı"
+    },
+    {
+     "id": "opened",
+     "label": "İşlem: Maylo’da açıldı"
+    },
+    {
+     "id": "busy",
+     "label": "İşlem: meşgul / hata"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.tools.control-0",
+     "label": "Masaüstü saat",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-1",
+     "label": "Sunum kumandası",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-2",
+     "label": "Toplantı",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-3",
+     "label": "Disko",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-4",
+     "label": "Evet / Hayır",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-5",
+     "label": "Doğruluk / Cesaret",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-6",
+     "label": "Alarm",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-7",
+     "label": "Gece dinle",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-8",
+     "label": "Claude ve hesaplar",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-9",
+     "label": "Yüz ifadeleri",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-10",
+     "label": "Performans",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-11",
+     "label": "Zar",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.tools.control-12",
+     "label": "Denge ölçer",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "13 karo; ikonlar SVG. data-ui karoları yalnız olay üretir, data-page karoları sayfa değiştirir (mevcut davranış)."
+  },
+  {
+   "screen_id": "web.marquee",
+   "title": "Kelimelerin parlasın.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.marquee.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/marquee.png",
+   "default_state": "empty",
+   "states": [
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "showing",
+     "label": "Gösteriliyor"
+    },
+    {
+     "id": "paused",
+     "label": "Duraklatıldı"
+    },
+    {
+     "id": "long",
+     "label": "Uzun metin"
+    },
+    {
+     "id": "scroll",
+     "label": "Kayan yazı seçenekleri"
+    },
+    {
+     "id": "error",
+     "label": "Hata: boş mesaj"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.marquee.marqueeText",
+     "label": "Mesaj metni",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.messageMode",
+     "label": "messageMode",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.wordDuration",
+     "label": "wordDuration",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.marqueeSize",
+     "label": "marqueeSize",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.marqueeColor",
+     "label": "marqueeColor",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.marqueeSpeed",
+     "label": "marqueeSpeed",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.sendMarquee",
+     "label": "Ekrana gönder",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.pauseMarquee",
+     "label": "Duraklat",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.marquee.stopMarquee",
+     "label": "Kapat ve yüze dön",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.marquee-preview",
+    "phone.connecting-blink"
+   ],
+   "notes": "Form: boş / dolu / hatalı / uzun metin. Önizleme kelimeleri seçilen sürede sırayla gösterir; sayfa gizlenince durur. Süre ve hız değerleri dinamik."
+  },
+  {
+   "screen_id": "web.nightclub",
+   "title": "Biraz dans edelim.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.nightclub.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/nightclub.png",
+   "default_state": "off",
+   "states": [
+    {
+     "id": "off",
+     "label": "Kapalı"
+    },
+    {
+     "id": "starting",
+     "label": "Açılıyor"
+    },
+    {
+     "id": "on",
+     "label": "Açık"
+    },
+    {
+     "id": "busy",
+     "label": "Hata: meşgul"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.nightclub.startNightclub",
+     "label": "Diskoyu aç",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.nightclub.stopNightclub",
+     "label": "Diskoyu kapat",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink",
+    "phone.disco-spin"
+   ],
+   "notes": "İşlem: bekliyor / çalışıyor / açık / hatalı. Disko ışık deseni ve yüz bu kapsamda tasarlanmadı; yalnız kumanda sayfası."
+  },
+  {
+   "screen_id": "web.clock",
+   "title": "Güzel bir sabaha.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.clock.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/clock.png",
+   "default_state": "alarm-on",
+   "states": [
+    {
+     "id": "alarm-on",
+     "label": "Alarm açık"
+    },
+    {
+     "id": "alarm-off",
+     "label": "Alarm kapalı"
+    },
+    {
+     "id": "ringing",
+     "label": "Alarm çalıyor"
+    },
+    {
+     "id": "saving",
+     "label": "Kaydediliyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata: gün seçilmedi"
+    },
+    {
+     "id": "unknown",
+     "label": "Saat bilinmiyor"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.clock.control-3",
+     "label": "Paz",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.control-4",
+     "label": "Pzt",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.control-5",
+     "label": "Sal",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.control-6",
+     "label": "Çar",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.control-7",
+     "label": "Per",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.control-8",
+     "label": "Cum",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.control-9",
+     "label": "Cmt",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.alarmEnabled",
+     "label": "Alarm açık",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.nightDim",
+     "label": "Gece ekranı kıs",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.control-0",
+     "label": "Saati Maylo’da göster",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.alarmTime",
+     "label": "alarmTime",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.allDays",
+     "label": "Her gün",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.weekDays",
+     "label": "Hafta içi",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.alarmSnooze",
+     "label": "alarmSnooze",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.saveAlarm",
+     "label": "Alarmı kaydet",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.testAlarm",
+     "label": "Alarmı dene",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.snoozeAlarm",
+     "label": "Ertele",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.clock.stopAlarm",
+     "label": "Alarmı kapat",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Saat ve tarih dinamik. Gün düğmeleri 48 px. Alarm çalarken Ertele / Kapat öne çıkar."
+  },
+  {
+   "screen_id": "web.podcast",
+   "title": "Geceye eşlik etsin.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.podcast.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/podcast.png",
+   "default_state": "empty",
+   "states": [
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "preparing",
+     "label": "Hazırlanıyor"
+    },
+    {
+     "id": "playing",
+     "label": "Çalıyor"
+    },
+    {
+     "id": "paused",
+     "label": "Duraklatıldı"
+    },
+    {
+     "id": "error-url",
+     "label": "Hata: adres"
+    },
+    {
+     "id": "error-stream",
+     "label": "Hata: yayın"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.podcast.podcastExample",
+     "label": "Örnek podcast",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.podcastTitle",
+     "label": "podcastTitle",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.podcastUrl",
+     "label": "podcastUrl",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.podcastSleep",
+     "label": "podcastSleep",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.playPodcast",
+     "label": "Maylo’da çal",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.pausePodcast",
+     "label": "Duraklat",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.stopPodcast",
+     "label": "Durdur",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.youtubeUrl",
+     "label": "youtubeUrl",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.podcast.openYoutube",
+     "label": "YouTube’da aç",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Form boş / dolu / hatalı; işlem hazırlanıyor / çalıyor / duraklatıldı / hata. Örnek adres kurgu (example)."
+  },
+  {
+   "screen_id": "web.connections",
+   "title": "Her zaman yakınında.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.connections.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/connections.png",
+   "default_state": "wifi-panel",
+   "states": [
+    {
+     "id": "wifi-panel",
+     "label": "Wi-Fi paneli (bağlı)"
+    },
+    {
+     "id": "bt-connecting",
+     "label": "Bluetooth: bağlanıyor"
+    },
+    {
+     "id": "bt-connected",
+     "label": "Bluetooth: bağlı"
+    },
+    {
+     "id": "disconnected",
+     "label": "Bağlı değil"
+    },
+    {
+     "id": "native",
+     "label": "Telefon uygulaması"
+    },
+    {
+     "id": "error",
+     "label": "Hata: adres"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.connections.connectBluetooth",
+     "label": "Bluetooth ile bağlan",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.connections.disconnectBluetooth",
+     "label": "Bağlantıyı kes",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.connections.deviceHost",
+     "label": "deviceHost",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.connections.connectWifi",
+     "label": "Wi-Fi ile bağlan",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Bağlantı: bağlı / bağlanıyor / bağlı değil. Gerçek Bluetooth veya ağ bağlantısı kurulmaz; düğmeler yalnız olay üretir."
+  },
+  {
+   "screen_id": "web.wifi",
+   "title": "Gittiğin yere gelsin.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.wifi.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/wifi.png",
+   "default_state": "filled",
+   "states": [
+    {
+     "id": "filled",
+     "label": "Dolu"
+    },
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "scanning",
+     "label": "Taranıyor"
+    },
+    {
+     "id": "found",
+     "label": "Ağlar bulundu"
+    },
+    {
+     "id": "saving",
+     "label": "Kaydediliyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata: kısa parola"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.wifi.ssid0",
+     "label": "ssid0",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.wifi.pass0",
+     "label": "pass0",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.wifi.ssid1",
+     "label": "ssid1",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.wifi.pass1",
+     "label": "pass1",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.wifi.ssid2",
+     "label": "ssid2",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.wifi.pass2",
+     "label": "pass2",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.wifi.scanWifi",
+     "label": "Yakındaki ağları bul",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.wifi.saveWifi",
+     "label": "Ağları kaydet",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Üç profil. Parolalar asla gösterilmez; kayıtlı parola yer tutucu ile belirtilir. Örnek ağ adları kurgu."
+  },
+  {
+   "screen_id": "web.voice",
+   "title": "Sesim ve konuşmam.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.voice.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/voice.png",
+   "default_state": "key-saved",
+   "states": [
+    {
+     "id": "key-saved",
+     "label": "Anahtar kayıtlı"
+    },
+    {
+     "id": "key-missing",
+     "label": "Anahtar yok"
+    },
+    {
+     "id": "testing",
+     "label": "Hoparlör deneniyor"
+    },
+    {
+     "id": "saving",
+     "label": "Kaydediliyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata: model adı"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.voice.volume",
+     "label": "volume",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.voice.voiceName",
+     "label": "voiceName",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.voice.model",
+     "label": "model",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.voice.apiKey",
+     "label": "apiKey",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.voice.saveVoice",
+     "label": "Kaydet",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.voice.testVoice",
+     "label": "Hoparlörü dene",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "API anahtarı alanı hiçbir zaman değer göstermez; örnek anahtar eklenmedi. Ses yüzdesi dinamik."
+  },
+  {
+   "screen_id": "web.appearance",
+   "title": "Bir yüz, bir sürü duygu.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.appearance.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/appearance.png",
+   "default_state": "ai_robo",
+   "states": [
+    {
+     "id": "ai_robo",
+     "label": "AI Robo seçili"
+    },
+    {
+     "id": "maylo",
+     "label": "Klasik Maylo seçili"
+    },
+    {
+     "id": "saving",
+     "label": "Kaydediliyor"
+    },
+    {
+     "id": "disconnected",
+     "label": "Bağlı değil"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.appearance.control-2",
+     "label": "İfade: Mutlu",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-3",
+     "label": "İfade: Sevgi",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-4",
+     "label": "İfade: Şaşkın",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-5",
+     "label": "İfade: Üzgün",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-6",
+     "label": "İfade: Kızgın",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-7",
+     "label": "İfade: Başı dönmüş",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-8",
+     "label": "İfade: Düşünceli",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-9",
+     "label": "İfade: Göz kırp",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-10",
+     "label": "İfade: Not alıyor",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-11",
+     "label": "İfade: Uykulu",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-12",
+     "label": "İfade: Meraklı",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-13",
+     "label": "İfade: Sakin",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-14",
+     "label": "Hareket: Sola bak",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-15",
+     "label": "Hareket: Sağa bak",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-16",
+     "label": "Hareket: Öpücük",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-17",
+     "label": "Hareket: Evet",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-18",
+     "label": "Hareket: Hayır",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-19",
+     "label": "Hareket: Şaşır",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-20",
+     "label": "Hareket: Düşün",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-21",
+     "label": "Hareket: Dinle",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-22",
+     "label": "Hareket: Teşekkür",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-23",
+     "label": "Hareket: Gururlu",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-24",
+     "label": "Hareket: Kararsız",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-25",
+     "label": "Hareket: Utan",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-26",
+     "label": "Hareket: Sevgi",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-27",
+     "label": "Hareket: Uykulu",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-28",
+     "label": "Hareket: Başı dönmüş",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-29",
+     "label": "Hareket: Not al",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.control-30",
+     "label": "Hareket: Hepsini göster",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.avatarTheme",
+     "label": "avatarTheme",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.appearance.saveAvatar",
+     "label": "Görünümü kaydet",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Yalnız ayar sayfası yeniden düzenlendi. Yüzler ve ifade animasyonları tasarlanmadı / değiştirilmedi; düğme adları ve sırası aynen korundu (29 ifade düğmesi)."
+  },
+  {
+   "screen_id": "web.device",
+   "title": "Küçük ayarlar, büyük fark.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.device.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/device.png",
+   "default_state": "default",
+   "states": [
+    {
+     "id": "default",
+     "label": "Pil %74"
+    },
+    {
+     "id": "charging",
+     "label": "Şarj oluyor"
+    },
+    {
+     "id": "battery-unknown",
+     "label": "Pil ölçülmedi"
+    },
+    {
+     "id": "saving",
+     "label": "Kaydediliyor"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.device.control-0",
+     "label": "Wi-Fi",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.control-1",
+     "label": "Bluetooth",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.control-2",
+     "label": "Ses",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.control-3",
+     "label": "Gece dinle",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.control-4",
+     "label": "Claude ve hesaplar",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.control-5",
+     "label": "Görünüm",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.hapticEnabled",
+     "label": "Kısa titreşimli bildirimler",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.brightness",
+     "label": "brightness",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.saveDevice",
+     "label": "Kaydet",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.device.testHaptic",
+     "label": "Titreşimi dene",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Pil bilgisi yalnız bu ayar sayfasında (ve ana sayfa özetinde) kalır. Parlaklık değeri dinamik."
+  },
+  {
+   "screen_id": "web.companion",
+   "title": "Sohbetin yanında olsun.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.companion.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/companion.png",
+   "default_state": "reply",
+   "states": [
+    {
+     "id": "reply",
+     "label": "Bağlı · yanıt var (uzun)"
+    },
+    {
+     "id": "unconfigured",
+     "label": "Boş · ayarlanmamış"
+    },
+    {
+     "id": "connecting",
+     "label": "Bağlanıyor"
+    },
+    {
+     "id": "connected-empty",
+     "label": "Bağlı · içerik yok"
+    },
+    {
+     "id": "listening",
+     "label": "Dinliyor"
+    },
+    {
+     "id": "sending",
+     "label": "Gönderiliyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata: anahtar"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.companion.companionMic",
+     "label": "Konuşmaya başla",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.companionUrl",
+     "label": "companionUrl",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.companionKey",
+     "label": "companionKey",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.saveCompanion",
+     "label": "Bağlantıyı kaydet",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.openCompanion",
+     "label": "Claude’u aç",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.desktopCompanion",
+     "label": "Hesapları göster",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.closeCompanion",
+     "label": "Normal moda dön",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.companionUp",
+     "label": "↑ Önceki satırlar",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.companion.companionDown",
+     "label": "↓ Sonraki satırlar",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink",
+    "phone.mic-live"
+   ],
+   "notes": "Örnek yanıt kurgudur; gerçek sohbet içeriği, adres veya anahtar yoktur. Yeni hesap / API tasarlanmadı. Mikrofon düğmesi 84 px."
+  },
+  {
+   "screen_id": "web.bridge",
+   "title": "Ev bağlantısı.",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.bridge.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/bridge.png",
+   "default_state": "saved",
+   "states": [
+    {
+     "id": "saved",
+     "label": "Kayıtlı"
+    },
+    {
+     "id": "empty",
+     "label": "Boş"
+    },
+    {
+     "id": "saving",
+     "label": "Kaydediliyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata: adres"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.bridge.bridgeUrl",
+     "label": "bridgeUrl",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.bridge.bridgeToken",
+     "label": "bridgeToken",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.bridge.saveBridge",
+     "label": "Kaydet",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Mevcut köprü ayarı; yeni ev cihazı bağlantısı veya servis tasarlanmadı. Anahtar alanı değer göstermez."
+  },
+  {
+   "screen_id": "web.performance",
+   "title": "Performans",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.performance.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/performance.png",
+   "default_state": "sessions",
+   "states": [
+    {
+     "id": "sessions",
+     "label": "Oturum seçili (grafik)"
+    },
+    {
+     "id": "empty",
+     "label": "Kayıt yok"
+    },
+    {
+     "id": "loading",
+     "label": "Yükleniyor"
+    },
+    {
+     "id": "error",
+     "label": "Hata: Bluetooth gerekli"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "web.performance.session-0",
+     "label": "Oturum 1",
+     "origin": "new",
+     "description": "Oturum listesinden bir kaydı seçer. Mevcut panelde #performanceSessions içinde dinamik üretilen düğmeler; pakette action_id verilmemişti."
+    },
+    {
+     "action_id": "web.performance.session-1",
+     "label": "Oturum 2",
+     "origin": "new",
+     "description": "Oturum listesinden bir kaydı seçer. Mevcut panelde #performanceSessions içinde dinamik üretilen düğmeler; pakette action_id verilmemişti."
+    },
+    {
+     "action_id": "web.performance.control-0",
+     "label": "Watch’ta aç",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.performance.loadPerformance",
+     "label": "Oturumları getir",
+     "origin": "existing"
+    },
+    {
+     "action_id": "web.performance.performanceCursor",
+     "label": "Grafik imleci",
+     "origin": "existing"
+    }
+   ],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Grafik örnek verilerle çizilir: camgöbeği hareket, pembe ses, sarı ritim/dk. Kaydırıcı saniyeyi seçer; değerler dinamik."
+  },
+  {
+   "screen_id": "web.navigation-drawer",
+   "title": "Gezinme menüsü",
+   "surface": "phone + web-desktop (aynı responsive HTML)",
+   "html": "phone/screens/web.navigation-drawer.html",
+   "design_size": {
+    "phone": [
+     390,
+     844
+    ],
+    "desktop": [
+     1440,
+     1000
+    ],
+    "responsive_breakpoint_px": 900
+   },
+   "status": "redesigned",
+   "reference_image": "phone/navigation-drawer.png",
+   "default_state": "open",
+   "states": [
+    {
+     "id": "open",
+     "label": "Çekmece açık"
+    },
+    {
+     "id": "closed",
+     "label": "Çekmece kapalı"
+    }
+   ],
+   "actions": [],
+   "dynamic_fields": [],
+   "animations": [
+    "press",
+    "phone.page-enter",
+    "phone.drawer",
+    "phone.connecting-blink"
+   ],
+   "notes": "Telefon genişliğinde soldan 240 ms’de açılan çekmece; masaüstünde aynı liste kalıcı kenar çubuğudur. Arka plan olarak Ana sayfa içeriği kullanılır. Menü satırları 48 px."
+  }
+ ],
+ "global_controls": {
+  "note": "Telefon/web kabuğundaki gezinme kontrolleri her sayfada bulunur. Mevcut panelde vardı (data-page / #menuToggle / #closeMenu) ancak pakette action_id verilmemişti.",
+  "actions": [
+   {
+    "action_id": "web.nav.home",
+    "label": "Ana sayfa",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Ana sayfa” sayfasına gider (mevcut data-page=\"home\")."
+   },
+   {
+    "action_id": "web.nav.tools",
+    "label": "Araçlar",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Araçlar” sayfasına gider (mevcut data-page=\"tools\")."
+   },
+   {
+    "action_id": "web.nav.performance",
+    "label": "Performans",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Performans” sayfasına gider (mevcut data-page=\"performance\")."
+   },
+   {
+    "action_id": "web.nav.marquee",
+    "label": "Renkli mesaj",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Renkli mesaj” sayfasına gider (mevcut data-page=\"marquee\")."
+   },
+   {
+    "action_id": "web.nav.clock",
+    "label": "Saat ve alarm",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Saat ve alarm” sayfasına gider (mevcut data-page=\"clock\")."
+   },
+   {
+    "action_id": "web.nav.connections",
+    "label": "Bağlantılar",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Bağlantılar” sayfasına gider (mevcut data-page=\"connections\")."
+   },
+   {
+    "action_id": "web.nav.wifi",
+    "label": "Wi-Fi ağları",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Wi-Fi ağları” sayfasına gider (mevcut data-page=\"wifi\")."
+   },
+   {
+    "action_id": "web.nav.voice",
+    "label": "Ses ve konuşma",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Ses ve konuşma” sayfasına gider (mevcut data-page=\"voice\")."
+   },
+   {
+    "action_id": "web.nav.appearance",
+    "label": "Yüz ve görünüm",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Yüz ve görünüm” sayfasına gider (mevcut data-page=\"appearance\")."
+   },
+   {
+    "action_id": "web.nav.device",
+    "label": "Cihaz",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Cihaz” sayfasına gider (mevcut data-page=\"device\")."
+   },
+   {
+    "action_id": "web.nav.companion",
+    "label": "Bilgisayar",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Bilgisayar” sayfasına gider (mevcut data-page=\"companion\")."
+   },
+   {
+    "action_id": "web.nav.bridge",
+    "label": "Ev bağlantısı",
+    "origin": "new",
+    "description": "Gezinme menüsü: “Ev bağlantısı” sayfasına gider (mevcut data-page=\"bridge\")."
+   },
+   {
+    "action_id": "web.bottomnav.home",
+    "label": "Ana sayfa",
+    "origin": "new",
+    "description": "Alt gezinme: “Ana sayfa” (mevcut data-page=\"home\")."
+   },
+   {
+    "action_id": "web.bottomnav.tools",
+    "label": "Araçlar",
+    "origin": "new",
+    "description": "Alt gezinme: “Araçlar” (mevcut data-page=\"tools\")."
+   },
+   {
+    "action_id": "web.bottomnav.marquee",
+    "label": "Mesaj",
+    "origin": "new",
+    "description": "Alt gezinme: “Mesaj” (mevcut data-page=\"marquee\")."
+   },
+   {
+    "action_id": "web.bottomnav.device",
+    "label": "Ayarlar",
+    "origin": "new",
+    "description": "Alt gezinme: “Ayarlar” (mevcut data-page=\"device\")."
+   },
+   {
+    "action_id": "web.nav.menu-toggle",
+    "label": "Menüyü aç",
+    "origin": "new",
+    "description": "Gezinme çekmecesini açar (mevcut #menuToggle)."
+   },
+   {
+    "action_id": "web.nav.menu-close",
+    "label": "Menüyü kapat",
+    "origin": "new",
+    "description": "Gezinme çekmecesini kapatır (mevcut #closeMenu)."
+   }
+  ]
+ },
+ "new_actions": [
+  {
+   "action_id": "watch.10.meeting.ara-ver",
+   "label": "Ara ver / Devam et",
+   "origin": "new",
+   "bounds": {
+    "x": 80,
+    "y": 196,
+    "width": 308,
+    "height": 62
+   },
+   "description": "Kayıt sırasında duraklat / sürdür. Cihazda mevcut (WatchMeetingUI.h, y 224–275); pakette yalnız anlık görüntüde yoktu.",
+   "screen_id": "watch.10.meeting"
+  },
+  {
+   "action_id": "watch.10.meeting.bitir",
+   "label": "Bitir ve e-posta hazırla",
+   "origin": "new",
+   "bounds": {
+    "x": 80,
+    "y": 268,
+    "width": 308,
+    "height": 62
+   },
+   "description": "Kaydı bitirir ve not hazırlığını başlatır. Cihazda mevcut (WatchMeetingUI.h, y 291–342).",
+   "screen_id": "watch.10.meeting"
+  },
+  {
+   "action_id": "web.performance.session-0",
+   "label": "Oturum 1",
+   "origin": "new",
+   "description": "Oturum listesinden bir kaydı seçer. Mevcut panelde #performanceSessions içinde dinamik üretilen düğmeler; pakette action_id verilmemişti.",
+   "screen_id": "web.performance"
+  },
+  {
+   "action_id": "web.performance.session-1",
+   "label": "Oturum 2",
+   "origin": "new",
+   "description": "Oturum listesinden bir kaydı seçer. Mevcut panelde #performanceSessions içinde dinamik üretilen düğmeler; pakette action_id verilmemişti.",
+   "screen_id": "web.performance"
+  }
+ ],
+ "migration_map": [],
+ "removed_or_merged_screens": [],
+ "text_changes": [
+  {
+   "screen_id": "watch.27.performance",
+   "change": "\"Eğlencelik · detaylar telefonda\" dip notu saatten kaldırıldı (0.58× yazı, okunmuyordu). Bilgi telefon Performans sayfasında duruyor. Performance.error metni durum satırına taşındı."
+  },
+  {
+   "screen_id": "watch.14.haptics",
+   "change": "Başlık \"Titreşimli bildirimler\" → \"Titreşim\"; düğme metni \"Titreşim: Açık/Kapalı\" yerine anahtar + Açık/Kapalı."
+  },
+  {
+   "screen_id": "watch.*",
+   "change": "Uzun başlıklar daire üst kısmına sığacak şekilde kısaltıldı (ör. \"Wi-Fi bağlantısı\" → \"Wi-Fi\", \"Bluetooth bağlantısı\" → \"Bluetooth\", \"Cihaz ayarları\" → \"Cihaz\")."
+  },
+  {
+   "screen_id": "watch.22.decision-wheel",
+   "change": "\"Kararın hazır\" yerine üstte \"Dokun: yeniden çevir\"; sonuç altta büyük EVET / HAYIR."
+  },
+  {
+   "screen_id": "web.*",
+   "change": "Üst bilgideki durum çipi yalnız bağlantıyı gösterir; \"Mikrofon kapalı\" artık kırmızı nokta ile gösterilmez."
+  }
+ ],
+ "shared_assets": [
+  "shared/styles.css",
+  "shared/ui.js",
+  "shared/data.js",
+  "shared/i18n.en.js",
+  "shared/i18n.tr.json",
+  "assets/icons/clock.svg",
+  "assets/icons/present.svg",
+  "assets/icons/mic.svg",
+  "assets/icons/mic-off.svg",
+  "assets/icons/disco.svg",
+  "assets/icons/chart.svg",
+  "assets/icons/wheel.svg",
+  "assets/icons/truth.svg",
+  "assets/icons/sliders.svg",
+  "assets/icons/headphones.svg",
+  "assets/icons/chat.svg",
+  "assets/icons/bars.svg",
+  "assets/icons/dice.svg",
+  "assets/icons/level.svg",
+  "assets/icons/wifi.svg",
+  "assets/icons/volume.svg",
+  "assets/icons/sun.svg",
+  "assets/icons/watch.svg",
+  "assets/icons/bluetooth.svg",
+  "assets/icons/vibrate.svg",
+  "assets/icons/face.svg",
+  "assets/icons/moon.svg",
+  "assets/icons/back.svg",
+  "assets/icons/next.svg",
+  "assets/icons/up.svg",
+  "assets/icons/down.svg",
+  "assets/icons/plus.svg",
+  "assets/icons/minus.svg",
+  "assets/icons/play.svg",
+  "assets/icons/pause.svg",
+  "assets/icons/stop.svg",
+  "assets/icons/check.svg",
+  "assets/icons/lock.svg",
+  "assets/icons/bell.svg",
+  "assets/icons/refresh.svg",
+  "assets/icons/backspace.svg",
+  "assets/icons/space.svg",
+  "assets/icons/home.svg",
+  "assets/icons/grid.svg",
+  "assets/icons/text.svg",
+  "assets/icons/monitor.svg",
+  "assets/icons/link.svg",
+  "assets/icons/battery.svg",
+  "assets/icons/menu.svg",
+  "assets/icons/close.svg",
+  "assets/icons/sparkle.svg",
+  "assets/icons/search.svg",
+  "assets/icons/calendar.svg",
+  "assets/icons/send.svg"
+ ],
+ "open_questions": [
+  "watch.23.truth-dare.spin-bottle: kaynakta şişe alanı için ayrı dokunma işleyicisi görünmüyor. Prototip olayı üretir ve son seçilen türle çevirir. Cihazda nasıl davranması istendiğini doğrulayın.",
+  "Araç ekranlarında (17, 19, 21–29) geri dönüş yalnız kaydırma ile. Mevcut gezinme modeli korunarak ekrana Geri düğmesi eklenmedi; kenar okları ipucu olarak çizildi. İstenirse yeni bir action_id ile eklenebilir.",
+  "Night Club / Disko ve \"Animasyonu dene\" yüz/ışık moduna geçer; bu modlar kapsam dışı olduğundan prototipte yer tutucu gösterilir."
+ ],
+ "notes": "Tüm ekranlar korundu; silinen veya birleştirilen ekran yok (migration_map boş). 62 HTML dosyasının her biri data-screen-id taşır; paketteki 443 action_id (saat 314 + telefon/web 129) aynen bulunur. Telefon ve masaüstü aynı HTML dosyasını kullanır."
+}

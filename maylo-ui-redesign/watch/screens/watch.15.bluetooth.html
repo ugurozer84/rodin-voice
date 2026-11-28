@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bluetooth bağlantısı · watch.15.bluetooth · Maylo Watch</title>
+<link rel="stylesheet" href="../../shared/styles.css">
+</head>
+<body class="proto proto-watch">
+<!-- Tasarım referansı: 468×468 daire, merkez (234,234). Kritik içerik r≤210. HTML cihazda çalışmaz; ESP32 çizimine aktarılır. -->
+<main class="watch" data-screen-id="watch.15.bluetooth" data-surface="watch" data-title="Bluetooth bağlantısı" data-state="ready" data-states="[{&quot;id&quot;: &quot;ready&quot;, &quot;label&quot;: &quot;Açık · bağlı değil&quot;}, {&quot;id&quot;: &quot;pairing&quot;, &quot;label&quot;: &quot;Eşleştiriliyor&quot;}, {&quot;id&quot;: &quot;secure&quot;, &quot;label&quot;: &quot;Bağlı · güvenli&quot;}, {&quot;id&quot;: &quot;off&quot;, &quot;label&quot;: &quot;Kapalı&quot;}, {&quot;id&quot;: &quot;error&quot;, &quot;label&quot;: &quot;Hata&quot;}]" data-back="watch.30.device-settings" data-tool-index="7" data-swipe="global" data-prev="watch.14.haptics" data-next="watch.16.tool-clock">
+<div class="ws ">
+<div class="tx title" style="top:52px"><span data-i18n="bluetooth">Bluetooth</span></div><div class="tx muted" style="top:90px;font-size:17px;width:300px"><span data-show="ready"><span data-i18n="eslesmis-cihaz-yeniden-baglanabilir">Eşleşmiş cihaz yeniden bağlanabilir</span></span><span data-show="pairing" hidden><span class="c-sun"><span class="dot"></span><span data-i18n="maylo-watch-cihazini-sec">Maylo Watch cihazını seç</span></span></span><span data-show="secure" hidden><span class="c-mint"><span class="dot"></span><span data-i18n="eslesti-guvenli-baglanti">Eşleşti · güvenli bağlantı</span></span></span><span data-show="off" hidden><span data-i18n="bluetooth-kapali">Bluetooth kapalı</span></span><span data-show="error" hidden><span class="c-coral"><span data-i18n="bluetooth-bellegi-hazir-degil">Bluetooth belleği hazır değil</span></span></span></div><div data-show="ready secure off error"><div class="tx " style="top:146px;font-size:22px;font-weight:700"><span data-dyn="device_name">maylo-watch.local</span></div></div><div data-show="pairing" hidden><div class="tx big num" style="top:128px;font-size:54px"><span data-dyn="pairing_pin">123 456</span></div><span class="pulse" style="left:20px;top:20px;width:428px;height:428px;border-color:#4f8dff"></span></div><button type="button" class="btn sky" style="left:78px;top:218px;width:312px;height:68px" data-action-id="watch.15.bluetooth.yeni-cihaz-eslestir.0" data-manual><span data-show="ready secure off error"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9"/></svg><span data-i18n="yeni-cihaz-eslestir">Yeni cihaz eşleştir</span></span><span data-show="pairing" hidden><span data-i18n="eslestirmeyi-kapat">Eşleştirmeyi kapat</span></span></button><div data-show="ready pairing secure"><button type="button" class="btn " style="left:96px;top:298px;width:276px;height:62px" data-action-id="watch.15.bluetooth.bluetoothu-kapat.1" data-manual><span data-i18n="bluetooth-u-kapat">Bluetooth’u kapat</span></button></div><button type="button" class="cap bottom " data-action-id="watch.15.bluetooth.geri.2" data-nav="watch.30.device-settings" data-dir="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="geri">Geri</span></button>
+</div>
+</main>
+<script src="../../shared/data.js"></script>
+<script src="../../shared/i18n.en.js"></script>
+<script src="../../shared/ui.js"></script>
+</body>
+</html>

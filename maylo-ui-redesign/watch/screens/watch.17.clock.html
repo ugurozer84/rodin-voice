@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masaüstü saat · watch.17.clock · Maylo Watch</title>
+<link rel="stylesheet" href="../../shared/styles.css">
+</head>
+<body class="proto proto-watch">
+<!-- Tasarım referansı: 468×468 daire, merkez (234,234). Kritik içerik r≤210. HTML cihazda çalışmaz; ESP32 çizimine aktarılır. -->
+<main class="watch" data-screen-id="watch.17.clock" data-surface="watch" data-title="Masaüstü saat" data-state="alarm-on" data-states="[{&quot;id&quot;: &quot;alarm-on&quot;, &quot;label&quot;: &quot;Alarm açık&quot;}, {&quot;id&quot;: &quot;alarm-off&quot;, &quot;label&quot;: &quot;Alarm kapalı&quot;}, {&quot;id&quot;: &quot;unknown&quot;, &quot;label&quot;: &quot;Saat bilinmiyor&quot;}, {&quot;id&quot;: &quot;night&quot;, &quot;label&quot;: &quot;Gece (kısık)&quot;}]" data-back="watch.16.tool-clock" data-tool-index="0" data-swipe="global" data-prev="watch.16.tool-level" data-next="watch.18.alarm-settings">
+<div class="ws black">
+<div class="tx muted" style="top:70px;font-size:16px;letter-spacing:4px;font-weight:700">MAYLO</div><div data-dim-in="night"><div class="tx big num" style="top:104px;font-size:108px"><span data-show="alarm-on alarm-off night"><span data-dyn="local_time">09:41</span></span><span data-show="unknown" hidden>--:--</span></div></div><div class="tx muted" style="top:236px;font-size:20px;width:300px"><span data-show="alarm-on alarm-off night"><span data-dyn="date">28.11 · Cumartesi</span></span><span data-show="unknown" hidden><span data-i18n="saat-icin-wi-fi-baglantisi-gerekli">Saat için Wi-Fi bağlantısı gerekli</span></span></div><button type="button" class="btn sky" style="left:94px;top:296px;width:280px;height:68px" data-action-id="watch.17.clock.alarm-18-03.0" data-nav="watch.18.alarm-settings" data-dir="forward" data-class-in="alarm-off unknown:ghost"><span data-show="alarm-on night"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span data-i18n="alarm">Alarm</span> <span data-dyn="alarm_time">07:30</span></span><span data-show="alarm-off unknown" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span data-i18n="alarmi-ayarla">Alarmı ayarla</span></span></button><span class="edge l"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><span class="edge r"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+</div>
+</main>
+<script src="../../shared/data.js"></script>
+<script src="../../shared/i18n.en.js"></script>
+<script src="../../shared/ui.js"></script>
+</body>
+</html>

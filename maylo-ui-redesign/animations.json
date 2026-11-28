@@ -1,0 +1,741 @@
+{
+ "format_version": 1,
+ "timing_tokens": {
+  "press_ms": 100,
+  "menu_transition_ms": 220,
+  "menu_exit_ms": 90,
+  "swipe_settle_ms": "120–220",
+  "switch_ms": 140
+ },
+ "rules": [
+  "Tekrarlayan her animasyon ekran terk edilince durur (ui.js: pagehide / visibilitychange ⇒ .paused; JS döngüleri iptal edilir).",
+  "Animasyonlar işlevi geciktirmez: eylem dokunma bırakıldığı anda tetiklenir, geçiş onu beklemez.",
+  "Yalnız transform, opacity, renk ve yay uzunluğu canlandırılır; hepsi ESP32 çiziminde doğrudan karşılığı olan değerlerdir.",
+  "prefers-reduced-motion açıkken tekrarlayan animasyonlar kapatılır, geçişler 1 ms’ye iner."
+ ],
+ "animations": [
+  {
+   "animation_id": "nav.forward",
+   "screen_id": "watch.*",
+   "trigger": "data-nav taşıyan düğmeye dokunma (alt sayfaya giriş)",
+   "duration_ms": 220,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "translateX_px": 96,
+    "opacity": 0
+   },
+   "to": {
+    "translateX_px": 0,
+    "opacity": 1
+   },
+   "repeat": "yok",
+   "cancel": "Önce eski ekran 90 ms’de çıkar (translateX −48, opacity 0, ease-in). Animasyon sırasında yeni dokunma gelirse hedef ekran son durumuna atlar; işlev gecikmez.",
+   "implementation": "styles.css: .ws.enter-forward / .ws.leave-forward · ui.js: go()"
+  },
+  {
+   "animation_id": "nav.back",
+   "screen_id": "watch.*",
+   "trigger": "Geri / Kapat / Vazgeç / Tamam yayına dokunma",
+   "duration_ms": 220,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "translateX_px": -96,
+    "opacity": 0
+   },
+   "to": {
+    "translateX_px": 0,
+    "opacity": 1
+   },
+   "repeat": "yok",
+   "cancel": "nav.forward ile aynı; yön ters.",
+   "implementation": "styles.css: .ws.enter-back / .ws.leave-back"
+  },
+  {
+   "animation_id": "nav.vertical",
+   "screen_id": [
+    "watch.00.control",
+    "watch.21.quick-settings"
+   ],
+   "trigger": "Kapat (aşağı, yüze dönüş) veya hızlı ayarlara giriş (yukarı)",
+   "duration_ms": 220,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "translateY_px": "±96",
+    "opacity": 0
+   },
+   "to": {
+    "translateY_px": 0,
+    "opacity": 1
+   },
+   "repeat": "yok",
+   "cancel": "nav.forward ile aynı.",
+   "implementation": "styles.css: .ws.enter-up / .ws.enter-down"
+  },
+  {
+   "animation_id": "press",
+   "screen_id": "*",
+   "trigger": "pointerdown (dokunma anı)",
+   "duration_ms": 100,
+   "easing": "ease-out",
+   "from": {
+    "scale": 1,
+    "brightness": 1,
+    "inner_outline_alpha": 0
+   },
+   "to": {
+    "scale": 0.955,
+    "brightness": 1.28,
+    "inner_outline_alpha": 0.4
+   },
+   "repeat": "yok",
+   "cancel": "Parmak hedefin 8 px dışına çıkarsa veya kaydırma başlarsa 100 ms’de geri döner ve eylem tetiklenmez. Bırakınca 100 ms’de normale döner. Mevcut titreşim geri bildirimi aynı anda çalışır.",
+   "implementation": "styles.css: .is-pressed · ui.js: press()"
+  },
+  {
+   "animation_id": "swipe.drag",
+   "screen_id": "watch.*",
+   "trigger": "Parmak 10 px’ten fazla hareket edince (eksen kilitlenir)",
+   "duration_ms": 0,
+   "easing": "doğrusal (parmağı birebir izler)",
+   "from": {
+    "offset_px": 0
+   },
+   "to": {
+    "offset_px": "±468 (parmak konumu)"
+   },
+   "repeat": "yok",
+   "cancel": "Bırakıldığında eşik (84 px, ya da en az 42 px’lik hızlı fiske) aşılmadıysa swipe.settle ile 0’a döner; hiçbir araç başlatılmaz / kayıt durdurulmaz (WatchSwipe.h ile aynı güvence).",
+   "implementation": "ui.js: swipe()"
+  },
+  {
+   "animation_id": "swipe.settle",
+   "screen_id": "watch.*",
+   "trigger": "Kaydırma bırakılınca",
+   "duration_ms": "120 + kalan_px × 100 / 468  (120–220)",
+   "easing": "ease-out cubic: 1−(1−t)³",
+   "from": {
+    "offset_px": "bırakma anındaki değer"
+   },
+   "to": {
+    "offset_px": "±468 (onay) veya 0 (iptal)"
+   },
+   "repeat": "yok",
+   "cancel": "Yerleşme sırasında yeni dokunma gelirse animasyon hedef konuma atlar.",
+   "implementation": "ui.js: settle() · kaynak: WatchSwipe.h release()/compose()"
+  },
+  {
+   "animation_id": "carousel.dots",
+   "screen_id": [
+    "watch.16.tool-clock",
+    "watch.16.tool-presentation",
+    "watch.16.tool-meeting",
+    "watch.16.tool-nightclub",
+    "watch.16.tool-performance",
+    "watch.16.tool-decision-wheel",
+    "watch.16.tool-truth-dare",
+    "watch.16.tool-settings",
+    "watch.16.tool-podcast",
+    "watch.16.tool-claude",
+    "watch.16.tool-accounts",
+    "watch.16.tool-dice",
+    "watch.16.tool-level"
+   ],
+   "trigger": "Araç kartı değişince",
+   "duration_ms": 120,
+   "easing": "ease-out",
+   "from": {
+    "dot_px": 6
+   },
+   "to": {
+    "dot_px": 12
+   },
+   "repeat": "yok",
+   "cancel": "Yok; anlık durum.",
+   "implementation": "styles.css: .pdots i.on"
+  },
+  {
+   "animation_id": "ring.value",
+   "screen_id": [
+    "watch.09.sound",
+    "watch.32.brightness",
+    "watch.24.podcast"
+   ],
+   "trigger": "Değer değişince (− / + / sürgü / zamanlayıcı)",
+   "duration_ms": 160,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "arc": "eski değer"
+   },
+   "to": {
+    "arc": "yeni değer (0–262°)"
+   },
+   "repeat": "yok",
+   "cancel": "Yeni değer gelirse hedef güncellenir, baştan başlamaz.",
+   "implementation": "styles.css: .ring .val"
+  },
+  {
+   "animation_id": "slider.drag",
+   "screen_id": [
+    "watch.09.sound"
+   ],
+   "trigger": "Sürgü üzerinde yatay sürükleme",
+   "duration_ms": 0,
+   "easing": "doğrusal (parmağı izler)",
+   "from": {
+    "value": "eski"
+   },
+   "to": {
+    "value": "0–100"
+   },
+   "repeat": "yok",
+   "cancel": "Parmak kalkınca son değer kalır.",
+   "implementation": "ui.js: sound()"
+  },
+  {
+   "animation_id": "switch.toggle",
+   "screen_id": [
+    "watch.14.haptics",
+    "watch.18.alarm-settings"
+   ],
+   "trigger": "Aç/kapa satırına dokunma",
+   "duration_ms": 140,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "knob_x_px": 0,
+    "track": "#4a4660"
+   },
+   "to": {
+    "knob_x_px": 24,
+    "track": "#4f8dff"
+   },
+   "repeat": "yok",
+   "cancel": "Ters dokunuşta bulunduğu yerden geri döner.",
+   "implementation": "styles.css: .sw"
+  },
+  {
+   "animation_id": "key.pop",
+   "screen_id": [
+    "watch.08.wifi-keyboard-ssid",
+    "watch.08.wifi-keyboard-password",
+    "watch.08.wifi-keyboard-uppercase",
+    "watch.08.wifi-keyboard-symbols",
+    "watch.08.wifi-keyboard-turkish"
+   ],
+   "trigger": "Klavye tuşuna basma",
+   "duration_ms": 90,
+   "easing": "ease-out",
+   "from": {
+    "scale": 0.9
+   },
+   "to": {
+    "scale": 1
+   },
+   "repeat": "yok",
+   "cancel": "Parmak kalkınca balon hemen kaybolur.",
+   "implementation": "styles.css: .keypop · ui.js: keyboard()"
+  },
+  {
+   "animation_id": "caret.blink",
+   "screen_id": [
+    "watch.08.wifi-keyboard-ssid",
+    "watch.08.wifi-keyboard-password",
+    "watch.08.wifi-keyboard-uppercase",
+    "watch.08.wifi-keyboard-symbols",
+    "watch.08.wifi-keyboard-turkish"
+   ],
+   "trigger": "Klavye ekranı açıkken",
+   "duration_ms": 1000,
+   "easing": "steps(1)",
+   "from": {
+    "opacity": 1
+   },
+   "to": {
+    "opacity": 0
+   },
+   "repeat": "sonsuz",
+   "cancel": "Ekran terk edilince durur.",
+   "implementation": "styles.css: .caret"
+  },
+  {
+   "animation_id": "wifi.scan-sweep",
+   "screen_id": [
+    "watch.05.wifi-scan"
+   ],
+   "trigger": "Tarama başlayınca (state=scanning)",
+   "duration_ms": 1400,
+   "easing": "linear",
+   "from": {
+    "rotate_deg": 0
+   },
+   "to": {
+    "rotate_deg": 360
+   },
+   "repeat": "sonsuz",
+   "cancel": "Tarama bitince veya ekran terk edilince durur.",
+   "implementation": "styles.css: .sweep"
+  },
+  {
+   "animation_id": "meeting.rec-pulse",
+   "screen_id": [
+    "watch.10.meeting"
+   ],
+   "trigger": "Kayıt başlayınca (state=recording)",
+   "duration_ms": 1600,
+   "easing": "ease-out",
+   "from": {
+    "scale": 0.86,
+    "opacity": 0.75
+   },
+   "to": {
+    "scale": 1.12,
+    "opacity": 0
+   },
+   "repeat": "sonsuz",
+   "cancel": "Ara ver / Bitir / ekranı terk etme anında durur.",
+   "implementation": "styles.css: .pulse"
+  },
+  {
+   "animation_id": "rec.dot-blink",
+   "screen_id": [
+    "watch.10.meeting",
+    "watch.25.claude-reader"
+   ],
+   "trigger": "Kayıt / dinleme sürerken",
+   "duration_ms": 1200,
+   "easing": "ease-in-out",
+   "from": {
+    "opacity": 1
+   },
+   "to": {
+    "opacity": 0.25
+   },
+   "repeat": "sonsuz (gidiş-dönüş)",
+   "cancel": "Durum değişince veya ekran terk edilince durur.",
+   "implementation": "styles.css: .recdot"
+  },
+  {
+   "animation_id": "progress.indeterminate",
+   "screen_id": [
+    "watch.10.meeting",
+    "watch.25.claude-reader"
+   ],
+   "trigger": "Süresi bilinmeyen işlem (bağlanıyor / işleniyor / gönderiliyor)",
+   "duration_ms": 1200,
+   "easing": "ease-in-out",
+   "from": {
+    "translateX": "-100%"
+   },
+   "to": {
+    "translateX": "260%"
+   },
+   "repeat": "sonsuz",
+   "cancel": "İşlem bitince veya ekran terk edilince durur.",
+   "implementation": "styles.css: .prog.indet"
+  },
+  {
+   "animation_id": "meeting.upload-progress",
+   "screen_id": [
+    "watch.10.meeting"
+   ],
+   "trigger": "upload_progress değeri değişince",
+   "duration_ms": 200,
+   "easing": "linear",
+   "from": {
+    "width_pct": "eski"
+   },
+   "to": {
+    "width_pct": "upload_progress"
+   },
+   "repeat": "yok",
+   "cancel": "Yeni değer hedefi günceller.",
+   "implementation": "styles.css: .prog>i"
+  },
+  {
+   "animation_id": "bluetooth.pairing-pulse",
+   "screen_id": [
+    "watch.15.bluetooth"
+   ],
+   "trigger": "Eşleştirme açıkken (state=pairing)",
+   "duration_ms": 1600,
+   "easing": "ease-out",
+   "from": {
+    "scale": 0.86,
+    "opacity": 0.75
+   },
+   "to": {
+    "scale": 1.12,
+    "opacity": 0
+   },
+   "repeat": "sonsuz",
+   "cancel": "Eşleşme tamamlanınca / kapatılınca / ekran terk edilince durur.",
+   "implementation": "styles.css: .pulse"
+  },
+  {
+   "animation_id": "alarm.pulse",
+   "screen_id": [
+    "watch.20.alarm-ringing"
+   ],
+   "trigger": "Alarm çalmaya başlayınca",
+   "duration_ms": 1600,
+   "easing": "ease-out",
+   "from": {
+    "scale": 0.86,
+    "opacity": 0.75
+   },
+   "to": {
+    "scale": 1.12,
+    "opacity": 0
+   },
+   "repeat": "sonsuz (iki halka, 800 ms faz farkı)",
+   "cancel": "Ertele / Kapat anında durur.",
+   "implementation": "styles.css: .pulse"
+  },
+  {
+   "animation_id": "decision.spin",
+   "screen_id": [
+    "watch.22.decision-wheel"
+   ],
+   "trigger": "Ekrana dokunma veya araç açılışı",
+   "duration_ms": 3300,
+   "easing": "ease-out quart: 1−(1−t)⁴",
+   "from": {
+    "angle_rad": "şimdiki açı"
+   },
+   "to": {
+    "angle_rad": "şimdiki + 5 tur + hedefe kalan fark"
+   },
+   "repeat": "yok",
+   "cancel": "Dönerken yeniden dokunulursa o anki açıdan yeni dönüş başlar (kaynakla aynı). Ekran terk edilirse durur; sonuç üretilmez.",
+   "implementation": "ui.js: decision() · kaynak: WatchPlayCore.h Spin"
+  },
+  {
+   "animation_id": "decision.result",
+   "screen_id": [
+    "watch.22.decision-wheel"
+   ],
+   "trigger": "decision.spin bitince",
+   "duration_ms": 240,
+   "easing": "ease-out",
+   "from": {
+    "background": "#0b0a12",
+    "losing_half_opacity": 1
+   },
+   "to": {
+    "background": "EVET #0c6b4b / HAYIR #8f1f2c",
+    "losing_half_opacity": 0.28
+   },
+   "repeat": "yok",
+   "cancel": "Yeni dönüş başlarsa zemin 240 ms’de nötre döner. Sonuç, okun son açısından hesaplanır: cos(açı) > 0 ⇒ EVET.",
+   "implementation": "styles.css: .dw[data-result]"
+  },
+  {
+   "animation_id": "bottle.spin",
+   "screen_id": [
+    "watch.23.truth-dare"
+   ],
+   "trigger": "Doğruluk veya Cesaret düğmesi",
+   "duration_ms": 3300,
+   "easing": "ease-out quart: 1−(1−t)⁴",
+   "from": {
+    "angle_deg": "şimdiki açı"
+   },
+   "to": {
+    "angle_deg": "şimdiki + 5 tur + hedef (30°’nin katı)"
+   },
+   "repeat": "yok",
+   "cancel": "Dönüş sırasında düğmeler gizlidir; ekran terk edilirse durur ve soru seçilmez.",
+   "implementation": "ui.js: truth()"
+  },
+  {
+   "animation_id": "bottle.point-hold",
+   "screen_id": [
+    "watch.23.truth-dare"
+   ],
+   "trigger": "bottle.spin bitince",
+   "duration_ms": 650,
+   "easing": "yok (bekleme)",
+   "from": {
+    "dot": "#5b5675, r 5"
+   },
+   "to": {
+    "dot": "#ffc24d, r 9"
+   },
+   "repeat": "yok",
+   "cancel": "Ekran terk edilirse iptal.",
+   "implementation": "ui.js: truth()"
+  },
+  {
+   "animation_id": "bottle.reveal",
+   "screen_id": [
+    "watch.23.truth-dare"
+   ],
+   "trigger": "bottle.point-hold bitince",
+   "duration_ms": 240,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "translateY_px": 16,
+    "opacity": 0
+   },
+   "to": {
+    "translateY_px": 0,
+    "opacity": 1
+   },
+   "repeat": "yok",
+   "cancel": "Yok.",
+   "implementation": "ui.js: truth()"
+  },
+  {
+   "animation_id": "dice.roll",
+   "screen_id": [
+    "watch.28.dice"
+   ],
+   "trigger": "Zar alanına dokunma, sallama, 1 zar / 2 zar seçimi veya araç açılışı",
+   "duration_ms": 1300,
+   "easing": "doğrusal; yüz 85 ms’de bir (ikinci zar 75 ms), sallanma sin(t×0,02)×9°",
+   "from": {
+    "face": "rastgele dizi"
+   },
+   "to": {
+    "face": "die_1 / die_2"
+   },
+   "repeat": "yok",
+   "cancel": "Atış sırasında yeni tetikleme atışı baştan başlatır (kaynakla aynı). Bitişte gösterilen yüz ile bildirilen değer aynı değişkendir.",
+   "implementation": "ui.js: dice() · kaynak: WatchExtraUI.h"
+  },
+  {
+   "animation_id": "dice.settle",
+   "screen_id": [
+    "watch.28.dice"
+   ],
+   "trigger": "dice.roll bitince",
+   "duration_ms": 160,
+   "easing": "ease-out",
+   "from": {
+    "scale": 0.9
+   },
+   "to": {
+    "scale": 1,
+    "overshoot": 1.06
+   },
+   "repeat": "yok",
+   "cancel": "Yok.",
+   "implementation": "styles.css: .die.settle"
+  },
+  {
+   "animation_id": "podcast.eq",
+   "screen_id": [
+    "watch.24.podcast"
+   ],
+   "trigger": "Yayın çalarken (state=playing)",
+   "duration_ms": 900,
+   "easing": "ease-in-out",
+   "from": {
+    "scaleY": 0.3
+   },
+   "to": {
+    "scaleY": 1
+   },
+   "repeat": "sonsuz (5 çubuk, 150 ms kaydırmalı)",
+   "cancel": "Duraklat / Durdur / ekranı terk etme anında durur.",
+   "implementation": "styles.css: .live .eqbars i"
+  },
+  {
+   "animation_id": "reader.scroll",
+   "screen_id": [
+    "watch.25.claude-reader"
+   ],
+   "trigger": "Metin üzerinde dikey sürükleme",
+   "duration_ms": 0,
+   "easing": "parmağı izler; bırakınca 300 ms ease-out atalet",
+   "from": {
+    "offset_px": "şimdiki"
+   },
+   "to": {
+    "offset_px": "0 … içerik − 194"
+   },
+   "repeat": "yok",
+   "cancel": "Yeni dokunma ataleti keser. Uçlarda sınırlanır.",
+   "implementation": "ui.js: reader()"
+  },
+  {
+   "animation_id": "reader.mic-pulse",
+   "screen_id": [
+    "watch.25.claude-reader"
+   ],
+   "trigger": "Dinleme sürerken (state=recording)",
+   "duration_ms": 1600,
+   "easing": "ease-out",
+   "from": {
+    "scale": 0.86,
+    "opacity": 0.75
+   },
+   "to": {
+    "scale": 1.12,
+    "opacity": 0
+   },
+   "repeat": "sonsuz",
+   "cancel": "Kayıt bitince veya ekran terk edilince durur.",
+   "implementation": "styles.css: .pulse"
+  },
+  {
+   "animation_id": "reader.working-arc",
+   "screen_id": [
+    "watch.25.claude-reader"
+   ],
+   "trigger": "Gönderme / yazıya çevirme sürerken",
+   "duration_ms": 1200,
+   "easing": "linear",
+   "from": {
+    "rotate_deg": 0
+   },
+   "to": {
+    "rotate_deg": 360
+   },
+   "repeat": "sonsuz",
+   "cancel": "İşlem bitince veya ekran terk edilince durur.",
+   "implementation": "styles.css: .spinarc"
+  },
+  {
+   "animation_id": "performance.live-chart",
+   "screen_id": [
+    "watch.27.performance"
+   ],
+   "trigger": "Ölçüm başlayınca (state=active)",
+   "duration_ms": 200,
+   "easing": "linear (her örnekte sola kayar)",
+   "from": {
+    "points": "son 40 örnek"
+   },
+   "to": {
+    "points": "yeni örnek eklenmiş"
+   },
+   "repeat": "sonsuz",
+   "cancel": "Bitir veya ekranı terk etme anında durur.",
+   "implementation": "ui.js: performance()"
+  },
+  {
+   "animation_id": "level.bubble",
+   "screen_id": [
+    "watch.29.level"
+   ],
+   "trigger": "Eğim değeri değişince",
+   "duration_ms": 80,
+   "easing": "üstel yumuşatma",
+   "from": {
+    "x_y_px": "eski"
+   },
+   "to": {
+    "x_y_px": "eğim × 160, ±115 px ile sınırlı"
+   },
+   "repeat": "sürekli",
+   "cancel": "Ekran terk edilince örnekleme durur. |eğim| < 0,04 ⇒ yeşil ve \"Düz\".",
+   "implementation": "ui.js: level()"
+  },
+  {
+   "animation_id": "phone.page-enter",
+   "screen_id": "web.*",
+   "trigger": "Sayfa açılınca",
+   "duration_ms": 200,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "translateY_px": 10,
+    "opacity": 0
+   },
+   "to": {
+    "translateY_px": 0,
+    "opacity": 1
+   },
+   "repeat": "yok",
+   "cancel": "Yok.",
+   "implementation": "styles.css: .app section"
+  },
+  {
+   "animation_id": "phone.drawer",
+   "screen_id": "web.*",
+   "trigger": "Menü düğmesi / Menüyü kapat / karartıya dokunma",
+   "duration_ms": 240,
+   "easing": "cubic-bezier(.2,.8,.2,1)",
+   "from": {
+    "translateX": "-102%",
+    "scrim_opacity": 0
+   },
+   "to": {
+    "translateX": "0",
+    "scrim_opacity": 1
+   },
+   "repeat": "yok",
+   "cancel": "Ters komut gelirse bulunduğu yerden geri döner.",
+   "implementation": "styles.css: #nav, .scrim"
+  },
+  {
+   "animation_id": "phone.marquee-preview",
+   "screen_id": [
+    "web.marquee"
+   ],
+   "trigger": "Önizleme görünürken",
+   "duration_ms": "wordDuration (350–2000)",
+   "easing": "steps",
+   "from": {
+    "word": "n"
+   },
+   "to": {
+    "word": "n+1"
+   },
+   "repeat": "sonsuz",
+   "cancel": "Sayfa gizlenince veya Duraklat durumunda durur.",
+   "implementation": "ui.js: marquee()"
+  },
+  {
+   "animation_id": "phone.connecting-blink",
+   "screen_id": "web.*",
+   "trigger": "Bağlanıyor durumunda üst bilgi noktası",
+   "duration_ms": 1200,
+   "easing": "ease-in-out",
+   "from": {
+    "opacity": 1
+   },
+   "to": {
+    "opacity": 0.25
+   },
+   "repeat": "sonsuz (gidiş-dönüş)",
+   "cancel": "Bağlantı durumu değişince durur.",
+   "implementation": "styles.css: #dot.wait"
+  },
+  {
+   "animation_id": "phone.mic-live",
+   "screen_id": [
+    "web.companion"
+   ],
+   "trigger": "Dinleme sürerken",
+   "duration_ms": 1200,
+   "easing": "ease-in-out",
+   "from": {
+    "opacity": 1
+   },
+   "to": {
+    "opacity": 0.25
+   },
+   "repeat": "sonsuz (gidiş-dönüş)",
+   "cancel": "Dinleme bitince durur.",
+   "implementation": "styles.css: .micbtn.live"
+  },
+  {
+   "animation_id": "phone.disco-spin",
+   "screen_id": [
+    "web.nightclub"
+   ],
+   "trigger": "Disko açıkken",
+   "duration_ms": 6000,
+   "easing": "linear",
+   "from": {
+    "rotate_deg": 0
+   },
+   "to": {
+    "rotate_deg": 360
+   },
+   "repeat": "sonsuz",
+   "cancel": "Disko kapanınca durur.",
+   "implementation": "styles.css: .disco.on .ic"
+  }
+ ]
+}

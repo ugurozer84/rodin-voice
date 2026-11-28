@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alarm uyarı ekranı · watch.20.alarm-ringing · Maylo Watch</title>
+<link rel="stylesheet" href="../../shared/styles.css">
+</head>
+<body class="proto proto-watch">
+<!-- Tasarım referansı: 468×468 daire, merkez (234,234). Kritik içerik r≤210. HTML cihazda çalışmaz; ESP32 çizimine aktarılır. -->
+<main class="watch" data-screen-id="watch.20.alarm-ringing" data-surface="watch" data-title="Alarm uyarı ekranı" data-state="ringing" data-states="[{&quot;id&quot;: &quot;ringing&quot;, &quot;label&quot;: &quot;Çalıyor&quot;}, {&quot;id&quot;: &quot;silent-test&quot;, &quot;label&quot;: &quot;Sessiz deneme&quot;}]" data-back="watch.17.clock" data-tool-index="0" data-swipe="none" data-prev="watch.19.message-help" data-next="watch.21.quick-settings">
+<div class="ws alarmbg">
+<span class="pulse" style="left:34px;top:34px;width:400px;height:400px;border-color:#ffc24d"></span><span class="pulse" style="left:34px;top:34px;width:400px;height:400px;border-color:#ffc24d;animation-delay:.8s"></span><div class="tx " style="top:70px;font-size:26px;width:260px;font-weight:800"><span data-show="ringing"><span data-i18n="gunaydin">Günaydın!</span></span><span data-show="silent-test" hidden><span data-i18n="sessiz-alarm-denemesi">Sessiz alarm denemesi</span></span></div><div class="tx big num" style="top:114px;font-size:96px"><span data-dyn="alarm_time">07:30</span></div><div class="tx " style="top:228px;font-size:17px;color:#e7d6f5"><span data-i18n="ertele">Ertele</span>: <span data-dyn="snooze_minutes">5</span> <span data-i18n="dk">dk</span></div><button type="button" class="btn " style="left:62px;top:268px;width:154px;height:80px" data-action-id="watch.20.alarm-ringing.ertele.0" data-nav="watch.17.clock" data-dir="back"><span data-i18n="ertele">Ertele</span></button><button type="button" class="btn primary" style="left:228px;top:268px;width:178px;height:80px" data-action-id="watch.20.alarm-ringing.kapat.1" data-nav="watch.17.clock" data-dir="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="kapat">Kapat</span></button>
+</div>
+</main>
+<script src="../../shared/data.js"></script>
+<script src="../../shared/i18n.en.js"></script>
+<script src="../../shared/ui.js"></script>
+</body>
+</html>

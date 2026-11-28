@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performans · watch.27.performance · Maylo Watch</title>
+<link rel="stylesheet" href="../../shared/styles.css">
+</head>
+<body class="proto proto-watch">
+<!-- Tasarım referansı: 468×468 daire, merkez (234,234). Kritik içerik r≤210. HTML cihazda çalışmaz; ESP32 çizimine aktarılır. -->
+<main class="watch" data-screen-id="watch.27.performance" data-surface="watch" data-title="Performans" data-state="idle" data-states="[{&quot;id&quot;: &quot;idle&quot;, &quot;label&quot;: &quot;Bekliyor&quot;}, {&quot;id&quot;: &quot;active&quot;, &quot;label&quot;: &quot;Ölçülüyor&quot;}, {&quot;id&quot;: &quot;rhythm&quot;, &quot;label&quot;: &quot;Ritim bulundu&quot;}, {&quot;id&quot;: &quot;finished&quot;, &quot;label&quot;: &quot;Bitti · puan&quot;}, {&quot;id&quot;: &quot;error&quot;, &quot;label&quot;: &quot;Hata&quot;}]" data-back="watch.16.tool-performance" data-tool-index="4" data-swipe="global" data-prev="watch.26.account-dashboard" data-next="watch.28.dice">
+<div class="ws ">
+<div class="tx title" style="top:46px"><span data-i18n="performans">Performans</span></div><div class="tx muted" style="top:80px;font-size:16px;width:290px"><span data-i18n="yalniz-cihazda-ham-ses-kaydedilmez">Yalnız cihazda · ham ses kaydedilmez</span></div><div class="tx big num" style="top:104px;font-size:40px"><span data-show="idle error"><span data-dyn="elapsed_seconds">0:00</span></span><span data-show="active rhythm" hidden><span data-dyn="elapsed_seconds">1:24</span></span><span data-show="finished" hidden><span data-dyn="elapsed_seconds">3:10</span></span></div><div data-dim-in="idle error"><svg viewBox="0 0 332 104" style="position:absolute;left:68px;top:160px;width:332px;height:104px" aria-hidden="true"><path d="M0 102H332" stroke="#3d3954" stroke-width="2"/><polyline data-line="motion" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" points="0,80 30,62 60,70 90,40 120,58 150,30 180,52 210,44 240,66 270,36 300,50 332,42"/><polyline data-line="sound" fill="none" stroke="#f472d0" stroke-width="3" stroke-linejoin="round" points="0,92 30,84 60,88 90,70 120,80 150,60 180,76 210,82 240,64 270,74 300,58 332,70"/></svg></div><div class="tx " style="top:270px;font-size:16px"><span style="color:#22d3ee"><span class="dot"></span><span data-i18n="hareket">Hareket</span></span> &nbsp; <span style="color:#f472d0"><span class="dot"></span><span data-i18n="ses-seviyesi">Ses seviyesi</span></span></div><div class="tx " style="top:296px;font-size:17px;width:300px"><span data-show="idle"><span data-i18n="cihazi-sabit-zemine-koy">Cihazı sabit zemine koy</span></span><span data-show="active" hidden><span data-i18n="ritim-bekleniyor">Ritim bekleniyor</span></span><span data-show="rhythm" hidden><span class="num"><span data-dyn="bpm">96</span></span> <span data-i18n="ritim-dk">ritim / dk</span></span><span data-show="finished" hidden><span data-i18n="hareket-puani">Hareket puanı</span>: <b class="num"><span data-dyn="score">72</span></b> / 100</span><span data-show="error" hidden><span class="c-coral"><span data-dyn="error"><span data-i18n="kayit-bellegi-dolu">Kayıt belleği dolu</span></span></span></span></div><button type="button" class="btn primary" style="left:110px;top:326px;width:248px;height:58px" data-action-id="watch.27.performance.baslat.0" data-manual data-class-in="active rhythm:danger"><span data-show="idle finished error"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span data-i18n="baslat">Başlat</span></span><span data-show="active rhythm" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span data-i18n="bitir">Bitir</span></span></button>
+</div>
+</main>
+<script src="../../shared/data.js"></script>
+<script src="../../shared/i18n.en.js"></script>
+<script src="../../shared/ui.js"></script>
+</body>
+</html>
