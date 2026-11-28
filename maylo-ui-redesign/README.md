@@ -13,7 +13,7 @@ Robot yüzleri ve yüz ifadesi / avatar animasyonları **tasarlanmadı ve deği�
 - `shared/styles.css`, `shared/ui.js` – ortak stil ve prototip davranışı
 - `shared/data.js` – araç kartları, klavye düzenleri ve ikonlar (kaydırma önizlemesi ve yerinde düzen değişimi için)
 - `shared/i18n.en.js`, `shared/i18n.tr.json` – isteğe bağlı İngilizce sözlük ve Türkçe anahtar listesi
-- `assets/icons/*.svg` – 48 çizgi ikon (ekranlarda satır içi SVG olarak da gömülü)
+- `assets/icons/*.svg` – 49 çizgi ikon (ekranlarda satır içi SVG olarak da gömülü)
 - `manifest-return.json` – her ekranın kimliği, durumu, kontrolleri, dinamik alanları, animasyonları, notları
 - `animations.json` – 38 animasyonun tetikleyici, süre, easing, başlangıç/bitiş, tekrar ve iptal davranışı
 - `tools/` – statik dosyaları üreten Python betiği (isteğe bağlı; çıktı zaten depoda). `python3 tools/build.py`
@@ -42,7 +42,7 @@ Robot yüzleri ve yüz ifadesi / avatar animasyonları **tasarlanmadı ve deği�
 
 ## Doğrulama
 
-Başsız Chromium ile her ekranın her durumu (212 durum) açıldı: konsol hatası yok; saat ekranlarında görünür her kontrolün köşeleri ve her metin kutusu r ≤ 212 içinde, hedefler ≥ 56 px (klavye tuşları hariç), yazı ≥ 16 px; telefon 390 px'te ve masaüstü 1440 px'te yatay taşma yok. 29 etkileşim testi (çark/şişe/zar tutarlılığı, kaydırma, klavye, olay alanları, parola gizliliği, İngilizce sözlük) geçti.
+Başsız Chromium ile her ekranın her durumu (216 durum) açıldı: konsol hatası yok; saat ekranlarında görünür her kontrolün köşeleri ve her metin kutusu r ≤ 212 içinde, hedefler ≥ 56 px (klavye tuşları hariç), yazı ≥ 16 px; telefon 390 px'te ve masaüstü 1440 px'te yatay taşma yok. 29 etkileşim testi (çark/şişe/zar tutarlılığı, kaydırma, klavye, olay alanları, parola gizliliği, İngilizce sözlük) geçti.
 
 ## Açık sorular
 
